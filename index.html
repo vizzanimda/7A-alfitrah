@@ -810,6 +810,111 @@
     body.theme-dark .drawer-item.active { color: #FFFFFF !important; }
     body.theme-dark input, body.theme-dark textarea, body.theme-dark select { color: #FFFFFF !important; }
     body.theme-dark ::placeholder { color: #9A8B7C !important; }
+  
+    /* Bintang berkelip pelan (ambient) */
+    body.theme-dark .ambient-static-bg::before,
+    body.theme-dark .ambient-static-bg::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+    }
+    body.theme-dark .ambient-static-bg::before {
+      background-image:
+        radial-gradient(circle 2px at 21% 53%, rgba(255,255,255,.95) 98%, transparent),
+        radial-gradient(circle 1px at 53% 81%, rgba(255,255,255,.95) 98%, transparent),
+        radial-gradient(circle 1px at 61% 27%, rgba(255,255,255,.95) 98%, transparent),
+        radial-gradient(circle 2px at 65% 23%, rgba(255,255,255,.95) 98%, transparent),
+        radial-gradient(circle 1px at 67% 30%, rgba(255,255,255,.95) 98%, transparent),
+        radial-gradient(circle 2px at 1% 47%, rgba(255,255,255,.95) 98%, transparent),
+        radial-gradient(circle 1px at 54% 8%, rgba(255,255,255,.95) 98%, transparent),
+        radial-gradient(circle 1px at 96% 29%, rgba(255,255,255,.95) 98%, transparent),
+        radial-gradient(circle 1px at 88% 5%, rgba(255,255,255,.95) 98%, transparent),
+        radial-gradient(circle 1px at 94% 98%, rgba(255,255,255,.95) 98%, transparent),
+        radial-gradient(circle 1px at 78% 56%, rgba(255,255,255,.95) 98%, transparent),
+        radial-gradient(circle 1px at 42% 69%, rgba(255,255,255,.95) 98%, transparent),
+        radial-gradient(circle 2px at 88% 14%, rgba(255,255,255,.95) 98%, transparent),
+        radial-gradient(circle 1px at 47% 2%, rgba(255,255,255,.95) 98%, transparent),
+        radial-gradient(circle 1px at 94% 11%, rgba(255,255,255,.95) 98%, transparent),
+        radial-gradient(circle 1px at 2% 58%, rgba(255,255,255,.95) 98%, transparent),
+        radial-gradient(circle 1px at 70% 93%, rgba(255,255,255,.95) 98%, transparent),
+        radial-gradient(circle 1px at 51% 62%, rgba(255,255,255,.95) 98%, transparent),
+        radial-gradient(circle 1px at 23% 85%, rgba(255,255,255,.95) 98%, transparent),
+        radial-gradient(circle 1px at 60% 30%, rgba(255,255,255,.95) 98%, transparent),
+        radial-gradient(circle 1px at 99% 25%, rgba(255,255,255,.95) 98%, transparent),
+        radial-gradient(circle 2px at 86% 84%, rgba(255,255,255,.95) 98%, transparent),
+        radial-gradient(circle 1px at 93% 9%, rgba(255,255,255,.95) 98%, transparent),
+        radial-gradient(circle 2px at 71% 60%, rgba(255,255,255,.95) 98%, transparent),
+        radial-gradient(circle 1px at 49% 25%, rgba(255,255,255,.95) 98%, transparent),
+        radial-gradient(circle 1px at 18% 68%, rgba(255,255,255,.95) 98%, transparent),
+        radial-gradient(circle 1px at 37% 46%, rgba(255,255,255,.95) 98%, transparent),
+        radial-gradient(circle 1px at 64% 49%, rgba(255,255,255,.95) 98%, transparent),
+        radial-gradient(circle 1px at 62% 49%, rgba(255,255,255,.95) 98%, transparent),
+        radial-gradient(circle 1px at 3% 11%, rgba(255,255,255,.95) 98%, transparent),
+        radial-gradient(circle 1px at 91% 91%, rgba(255,255,255,.95) 98%, transparent),
+        radial-gradient(circle 1px at 0% 62%, rgba(255,255,255,.95) 98%, transparent),
+        radial-gradient(circle 2px at 70% 76%, rgba(255,255,255,.95) 98%, transparent),
+        radial-gradient(circle 2px at 66% 28%, rgba(255,255,255,.95) 98%, transparent),
+        radial-gradient(circle 2px at 77% 40%, rgba(255,255,255,.95) 98%, transparent),
+        radial-gradient(circle 1px at 79% 14%, rgba(255,255,255,.95) 98%, transparent),
+        radial-gradient(circle 2px at 85% 21%, rgba(255,255,255,.95) 98%, transparent),
+        radial-gradient(circle 1px at 44% 42%, rgba(255,255,255,.95) 98%, transparent),
+        radial-gradient(circle 1px at 97% 76%, rgba(255,255,255,.95) 98%, transparent),
+        radial-gradient(circle 1px at 31% 13%, rgba(255,255,255,.95) 98%, transparent),
+        radial-gradient(circle 1px at 8% 22%, rgba(255,255,255,.95) 98%, transparent),
+        radial-gradient(circle 2px at 47% 20%, rgba(255,255,255,.95) 98%, transparent),
+        radial-gradient(circle 2px at 4% 86%, rgba(255,255,255,.95) 98%, transparent),
+        radial-gradient(circle 1px at 84% 30%, rgba(255,255,255,.95) 98%, transparent),
+        radial-gradient(circle 2px at 20% 94%, rgba(255,255,255,.95) 98%, transparent);
+      animation: starTwinkle 7s ease-in-out infinite alternate;
+    }
+    body.theme-dark .ambient-static-bg::after {
+      background-image:
+        radial-gradient(circle 1px at 81% 14%, rgba(255,255,255,.95) 98%, transparent),
+        radial-gradient(circle 1px at 94% 35%, rgba(255,255,255,.95) 98%, transparent),
+        radial-gradient(circle 2px at 28% 17%, rgba(255,255,255,.95) 98%, transparent),
+        radial-gradient(circle 2px at 13% 86%, rgba(255,255,255,.95) 98%, transparent),
+        radial-gradient(circle 2px at 69% 11%, rgba(255,255,255,.95) 98%, transparent),
+        radial-gradient(circle 1px at 54% 4%, rgba(255,255,255,.95) 98%, transparent),
+        radial-gradient(circle 1px at 11% 27%, rgba(255,255,255,.95) 98%, transparent),
+        radial-gradient(circle 1px at 64% 77%, rgba(255,255,255,.95) 98%, transparent),
+        radial-gradient(circle 2px at 71% 25%, rgba(255,255,255,.95) 98%, transparent),
+        radial-gradient(circle 2px at 83% 89%, rgba(255,255,255,.95) 98%, transparent),
+        radial-gradient(circle 1px at 53% 28%, rgba(255,255,255,.95) 98%, transparent),
+        radial-gradient(circle 1px at 75% 35%, rgba(255,255,255,.95) 98%, transparent),
+        radial-gradient(circle 2px at 97% 20%, rgba(255,255,255,.95) 98%, transparent),
+        radial-gradient(circle 1px at 54% 43%, rgba(255,255,255,.95) 98%, transparent),
+        radial-gradient(circle 1px at 19% 27%, rgba(255,255,255,.95) 98%, transparent),
+        radial-gradient(circle 1px at 13% 11%, rgba(255,255,255,.95) 98%, transparent),
+        radial-gradient(circle 1px at 12% 45%, rgba(255,255,255,.95) 98%, transparent),
+        radial-gradient(circle 1px at 77% 33%, rgba(255,255,255,.95) 98%, transparent),
+        radial-gradient(circle 2px at 93% 58%, rgba(255,255,255,.95) 98%, transparent),
+        radial-gradient(circle 1px at 15% 48%, rgba(255,255,255,.95) 98%, transparent),
+        radial-gradient(circle 2px at 70% 37%, rgba(255,255,255,.95) 98%, transparent),
+        radial-gradient(circle 2px at 79% 46%, rgba(255,255,255,.95) 98%, transparent),
+        radial-gradient(circle 1px at 24% 90%, rgba(255,255,255,.95) 98%, transparent),
+        radial-gradient(circle 1px at 5% 84%, rgba(255,255,255,.95) 98%, transparent),
+        radial-gradient(circle 1px at 98% 37%, rgba(255,255,255,.95) 98%, transparent),
+        radial-gradient(circle 1px at 29% 12%, rgba(255,255,255,.95) 98%, transparent),
+        radial-gradient(circle 2px at 35% 58%, rgba(255,255,255,.95) 98%, transparent),
+        radial-gradient(circle 1px at 46% 20%, rgba(255,255,255,.95) 98%, transparent),
+        radial-gradient(circle 2px at 45% 26%, rgba(255,255,255,.95) 98%, transparent),
+        radial-gradient(circle 2px at 34% 89%, rgba(255,255,255,.95) 98%, transparent),
+        radial-gradient(circle 2px at 82% 9%, rgba(255,255,255,.95) 98%, transparent),
+        radial-gradient(circle 2px at 81% 21%, rgba(255,255,255,.95) 98%, transparent),
+        radial-gradient(circle 1px at 93% 31%, rgba(255,255,255,.95) 98%, transparent),
+        radial-gradient(circle 1px at 59% 48%, rgba(255,255,255,.95) 98%, transparent),
+        radial-gradient(circle 2px at 81% 88%, rgba(255,255,255,.95) 98%, transparent),
+        radial-gradient(circle 1px at 28% 87%, rgba(255,255,255,.95) 98%, transparent),
+        radial-gradient(circle 1px at 98% 99%, rgba(255,255,255,.95) 98%, transparent),
+        radial-gradient(circle 1px at 29% 4%, rgba(255,255,255,.95) 98%, transparent),
+        radial-gradient(circle 1px at 51% 34%, rgba(255,255,255,.95) 98%, transparent),
+        radial-gradient(circle 2px at 27% 72%, rgba(255,255,255,.95) 98%, transparent),
+        radial-gradient(circle 2px at 40% 27%, rgba(255,255,255,.95) 98%, transparent),
+        radial-gradient(circle 2px at 63% 50%, rgba(255,255,255,.95) 98%, transparent),
+        radial-gradient(circle 1px at 58% 18%, rgba(255,255,255,.95) 98%, transparent),
+        radial-gradient(circle 2px at 17% 31%, rgba(255,255,255,.95) 98%, transparent),
+        radial-gradient(circle 1px at 71% 68%, rgba(255,255,255,.95) 98%, transparent);
+      animation: starTwinkle 11s ease-in-out -5s infinite alternate-reverse;
+    }
+    @keyframes starTwinkle { from { opacity: .15; } to { opacity: 1; } }
   </style>
 </head>
 <body class="antialiased selection:bg-orange-500 selection:text-white">
