@@ -578,10 +578,10 @@
       eraportNewTab: true,
       eraportStatus: "Segera",
       aiPublicConfig: {
-        provider: "openrouter",
-        baseUrl: "https://openrouter.ai/api/v1",
-        model: "google/gemini-2.0-flash-001",
-        proxyUrl: ""
+        provider: "custom",
+        baseUrl: "https://viz-ollama.style.dev/v1",
+        model: "qwen3.5:9b",
+        proxyUrl: "https://viz-ollama.style.dev/v1/chat/completions"
       },
       adminConfig: {
         masterKey: "KETUA7A",
@@ -776,6 +776,7 @@
 
     let appState = loadLocalState();
     if (!appState.aiPublicConfig) appState.aiPublicConfig = deepClone(DEFAULT_STATE.aiPublicConfig);
+    if (!appState.aiPublicConfig.proxyUrl) appState.aiPublicConfig.proxyUrl = DEFAULT_STATE.aiPublicConfig.proxyUrl;
     let aiLocalSecret = loadLocalAISecret();
 
     const savedPrefs = loadLocalPrefs();
@@ -1039,6 +1040,7 @@
             const remote = snap.data();
             appState = Object.assign(deepClone(DEFAULT_STATE), remote);
             if (!appState.aiPublicConfig) appState.aiPublicConfig = deepClone(DEFAULT_STATE.aiPublicConfig);
+    if (!appState.aiPublicConfig.proxyUrl) appState.aiPublicConfig.proxyUrl = DEFAULT_STATE.aiPublicConfig.proxyUrl;
             try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch {}
             syncGlobalChrome();
             renderCurrentViewInstant();
