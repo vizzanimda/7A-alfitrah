@@ -2798,7 +2798,7 @@
                 </button>
                 ${buildAttachPopoverHTML("chatbot")}
               </div>
-              <input id="chatbotInput" type="text" autocomplete="off" onpaste="handleChatImagePaste(event, 'chatbot')" placeholder="Tanya apa saja, *miring*, **tebal**, atau foto..." class="glass-input flex-1 min-w-0 rounded-xl px-3.5 py-2 text-sm" />
+              <input id="chatbotInput" type="text" autocomplete="off" onpaste="handleChatImagePaste(event, 'chatbot')" placeholder="Tanya apa saja..." class="glass-input flex-1 min-w-0 rounded-xl px-3.5 py-2 text-sm" />
               <button type="button" id="chatbotAbortBtn" onclick="abortChatbotRequest()" class="${isStreaming ? "" : "hidden"} btn-glass px-3 py-2 rounded-xl text-xs font-extrabold text-red-700 border-red-300 shrink-0">Stop</button>
               <button type="submit" id="chatbotSendBtn" class="btn-orange px-4 py-2 rounded-xl text-xs sm:text-sm font-bold shrink-0">Kirim</button>
             </form>
