@@ -27,8 +27,8 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    #appRoot { padding-top: 20px !important; margin-top: 56px; height: calc(100dvh - 56px); overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
-    html, body { height: 100%; overflow: hidden; }
+    #appRoot { position: fixed; top: 56px; left: 0; right: 0; bottom: 0; padding-top: 20px !important; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+    html, body { height: 100%; overflow: hidden; position: fixed; inset: 0; width: 100%; }
     html, body {
       margin: 0;
       padding: 0;
