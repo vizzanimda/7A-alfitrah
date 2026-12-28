@@ -796,8 +796,9 @@
     if (Array.isArray(appState.students) && appState.students.length === 8 && appState.students[0]?.name === "Raka Pratama") {
       appState.students = deepClone(DEFAULT_STATE.students);
     }
-    if (Array.isArray(appState.orgStructure) && appState.orgStructure[0]?.person === "Ibu Ratna Sari, S.Pd") {
-      appState.orgStructure = deepClone(DEFAULT_STATE.orgStructure);
+    if (Array.isArray(appState.orgStructure)) {
+      const orgFix = { "Ibu Ratna Sari, S.Pd": "Muhammad Bhaita Rahmat, S. Pd", "Raka Pratama": "Vizzan Imda Nurrohman", "Alya Nabila": "Dicky Susanto", "Dimas Saputra": "Muhammad Fathan Alghifari", "Sinta Maharani": "Cyko Adithia Zul Jabar" };
+      appState.orgStructure.forEach(o => { if (orgFix[o.person]) o.person = orgFix[o.person]; });
     }
     if (Array.isArray(appState.students) && appState.students.length === 26 && appState.students.every(s => s.role === "Anggota")) {
       appState.students = deepClone(DEFAULT_STATE.students);
