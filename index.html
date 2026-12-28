@@ -2175,6 +2175,8 @@
             </div>
 
             <form onsubmit="sendChatbotMessage(event)" class="glass-sub-lite rounded-2xl p-2 flex items-center gap-2">
+              <label class="btn-glass px-3 py-2 rounded-xl text-sm cursor-pointer" title="Lampirkan foto">📷<input id="chatbotImageInput" type="file" accept="image/*" class="hidden" onchange="onChatbotImagePick(event)" /></label>
+              <span id="chatbotImagePreview" class="hidden items-center gap-1 text-[11px] font-bold"></span>
               <input id="chatbotInput" type="text" autocomplete="off" placeholder="Tanyakan apa saja ke AI 7A..." class="glass-input flex-1 rounded-xl px-3.5 py-2 text-sm" />
               <button type="button" id="chatbotAbortBtn" onclick="abortChatbotRequest()" class="${isStreaming ? "" : "hidden"} btn-glass px-3 py-2 rounded-xl text-xs font-extrabold text-red-700 border-red-300 shrink-0">Batal</button>
               <button type="submit" id="chatbotSendBtn" class="btn-orange px-4 py-2 rounded-xl text-xs sm:text-sm font-bold shrink-0">Kirim</button>
@@ -3795,7 +3797,7 @@
     }
 
     // Adapter tunggal OpenAI-Compatible (OpenRouter, TokenRouter, NousRouter, Custom, atau Proxy Backend)
-    async function requestOpenAICompatibleAI({ channel, customHistory = null, userMessage, senderName, onDelta, signal }) {
+    async function requestOpenAICompatibleAI({ channel, customHistory = null, userMessage, userImage = null, senderName, onDelta, signal }) {
       const cfg = appState.aiPublicConfig || DEFAULT_STATE.aiPublicConfig;
       const preset = AI_PROVIDER_PRESETS[cfg.provider] || AI_PROVIDER_PRESETS.custom;
       const endpoint = buildChatCompletionsUrl(cfg.baseUrl || preset.baseUrl, cfg.proxyUrl);
@@ -3826,7 +3828,9 @@
       const messages = [
         { role: "system", content: buildCompactClassContextForAI() },
         ...historyMsgs,
-        { role: "user", content: customHistory ? userMessage : `${senderName}: ${userMessage}` }
+        { role: "user", content: userImage
+            ? [{ type: "text", text: userMessage || "Jelaskan isi foto ini." }, { type: "image_url", image_url: { url: userImage } }]
+            : (customHistory ? userMessage : `${senderName}: ${userMessage}`) }
       ];
 
       const headers = { "Content-Type": "application/json" };
@@ -4125,11 +4129,31 @@
       showToast("Riwayat Chatbot AI 7A direset.");
     };
 
+    let chatbotPendingImage = null;
+    window.onChatbotImagePick = (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const img = new Image();
+      img.onload = () => {
+        const scale = Math.min(1, 1024 / Math.max(img.width, img.height));
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+        canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+        chatbotPendingImage = canvas.toDataURL("image/jpeg", 0.82);
+        const prev = document.getElementById("chatbotImagePreview");
+        if (prev) { prev.innerHTML = `<img src="${chatbotPendingImage}" class="w-8 h-8 rounded-lg object-cover" /> foto siap`; prev.classList.remove("hidden"); prev.classList.add("flex"); }
+        URL.revokeObjectURL(img.src);
+      };
+      img.src = URL.createObjectURL(file);
+    };
+
     window.sendChatbotMessage = async (e) => {
       e?.preventDefault?.();
       const input = document.getElementById("chatbotInput");
       const text = (input?.value || "").trim();
-      if (!text) return;
+      const imageToSend = chatbotPendingImage;
+      if (!text && !imageToSend) return;
 
       const limitCheck = checkAIRateLimit();
       if (!limitCheck.allowed) {
@@ -4147,10 +4171,13 @@
       chatbotMessages.push({
         id: `u-${Date.now()}`,
         role: "user",
-        text,
+        text: text || "(mengirim foto)",
         createdAt: timeShort
       });
       input.value = "";
+      chatbotPendingImage = null;
+      const prevEl = document.getElementById("chatbotImagePreview");
+      if (prevEl) { prevEl.innerHTML = ""; prevEl.classList.add("hidden"); prevEl.classList.remove("flex"); }
       saveLocalPrefs();
 
       if (chatbotAbortController) chatbotAbortController.abort();
@@ -4182,6 +4209,7 @@
           channel: "chatbot-private",
           customHistory: prevHistory,
           userMessage: text,
+          userImage: imageToSend,
           senderName: "Siswa 7A",
           signal: controller.signal,
           onDelta: (fullSoFar) => {
