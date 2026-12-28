@@ -924,13 +924,19 @@
       background-size: 340% 100%;
       background-repeat: no-repeat;
       filter: drop-shadow(0 0 5px rgba(255,122,0,.85));
-      animation: topbarLineFlow 16.5s linear infinite;
+      animation: topbarLineFlow 16s linear infinite;
       pointer-events: none;
     }
     @keyframes topbarLineFlow {
       0% { background-position: 130% 0; }
-      91% { background-position: -30% 0; }
+      93.75% { background-position: -30% 0; }
       100% { background-position: -30% 0; }
+    }
+  
+    body.theme-dark #miniWibClock {
+      background: rgba(255, 255, 255, 0.08) !important;
+      border-color: rgba(255, 255, 255, 0.16) !important;
+      color: #FFB37A !important;
     }
   </style>
 </head>
