@@ -346,11 +346,11 @@
          tempelkan ke `ADMIN_KEY_SHA256` di bawah ini.
     ===================================================================== */
     const FIREBASE_CONFIG = {
-      apiKey: "",                 // Contoh: "AIzaSyDxxxxxxxxxxxxxxxxxxxxxxxx"
-      projectId: "",              // Contoh: "eraport-smp-7a"
-      configCollection: "config",
+      apiKey: "AIzaSyDRcyS8m96cykTLiXxAdPtvqHcKXgON-mI",                 // Contoh: "AIzaSyDxxxxxxxxxxxxxxxxxxxxxxxx"
+      projectId: "class-project-5cbbb",              // Contoh: "eraport-smp-7a"
+      configCollection: "artifacts/portal-kelas-7a/public/data/eraport_config",
       configDocId: "kelas_7a",
-      studentsCollection: "students_7a"
+      studentsCollection: "artifacts/portal-kelas-7a/public/data/eraport_students"
     };
 
     // Hash SHA-256 untuk validasi Kunci Admin (jangan tampilkan kunci plaintext di UI)
@@ -639,9 +639,22 @@
         );
       },
 
+      _token: null,
+      async authHeaders(extra = {}) {
+        if (!this._token) {
+          const r = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=${encodeURIComponent(FIREBASE_CONFIG.apiKey.trim())}`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ returnSecureToken: true })
+          });
+          const d = await r.json();
+          this._token = d.idToken || '';
+        }
+        return { ...extra, Authorization: `Bearer ${this._token}` };
+      },
+
       docUrl(collection, docId) {
         const p = encodeURIComponent(FIREBASE_CONFIG.projectId.trim());
-        const c = encodeURIComponent(collection);
+        const c = collection.split("/").map(encodeURIComponent).join("/");
         const d = encodeURIComponent(docId);
         const k = encodeURIComponent(FIREBASE_CONFIG.apiKey.trim());
         return `https://firestore.googleapis.com/v1/projects/${p}/databases/(default)/documents/${c}/${d}?key=${k}`;
@@ -649,7 +662,7 @@
 
       colUrl(collection) {
         const p = encodeURIComponent(FIREBASE_CONFIG.projectId.trim());
-        const c = encodeURIComponent(collection);
+        const c = collection.split("/").map(encodeURIComponent).join("/");
         const k = encodeURIComponent(FIREBASE_CONFIG.apiKey.trim());
         return `https://firestore.googleapis.com/v1/projects/${p}/databases/(default)/documents/${c}?pageSize=200&key=${k}`;
       },
@@ -740,7 +753,7 @@
           }
         }
 
-        const res = await fetch(this.docUrl(FIREBASE_CONFIG.configCollection, FIREBASE_CONFIG.configDocId));
+        const res = await fetch(this.docUrl(FIREBASE_CONFIG.configCollection, FIREBASE_CONFIG.configDocId), { headers: await this.authHeaders() });
         if (res.status === 404) return this.normalizeConfig(DEFAULT_CLASS_CONFIG);
         if (!res.ok) throw new Error(`Gagal membaca konfigurasi (${res.status})`);
         const doc = await res.json();
@@ -757,7 +770,7 @@
 
         const res = await fetch(this.docUrl(FIREBASE_CONFIG.configCollection, FIREBASE_CONFIG.configDocId), {
           method: 'PATCH',
-          headers: { 'Content-Type': 'application/json' },
+          headers: await this.authHeaders({ 'Content-Type': 'application/json' }),
           body: JSON.stringify(this.toFsDoc(clean))
         });
         if (!res.ok) throw new Error(`Gagal menyimpan konfigurasi (${res.status})`);
@@ -774,7 +787,7 @@
           }
         }
 
-        const res = await fetch(this.docUrl(FIREBASE_CONFIG.studentsCollection, studentId));
+        const res = await fetch(this.docUrl(FIREBASE_CONFIG.studentsCollection, studentId), { headers: await this.authHeaders() });
         if (res.status === 404) return null;
         if (!res.ok) throw new Error(`Gagal memuat data siswa (${res.status})`);
         const doc = await res.json();
@@ -795,7 +808,7 @@
 
         const res = await fetch(this.docUrl(FIREBASE_CONFIG.studentsCollection, studentId), {
           method: 'PATCH',
-          headers: { 'Content-Type': 'application/json' },
+          headers: await this.authHeaders({ 'Content-Type': 'application/json' }),
           body: JSON.stringify(this.toFsDoc(data))
         });
         if (!res.ok) throw new Error(`Gagal menyimpan data siswa (${res.status})`);
@@ -822,7 +835,7 @@
           return rows;
         }
 
-        const res = await fetch(this.colUrl(FIREBASE_CONFIG.studentsCollection));
+        const res = await fetch(this.colUrl(FIREBASE_CONFIG.studentsCollection), { headers: await this.authHeaders() });
         if (!res.ok) throw new Error(`Gagal mengambil daftar siswa (${res.status})`);
         const json = await res.json();
         const docs = Array.isArray(json.documents) ? json.documents : [];
@@ -843,7 +856,7 @@
         }
 
         const res = await fetch(this.docUrl(FIREBASE_CONFIG.studentsCollection, studentId), {
-          method: 'DELETE'
+          method: 'DELETE', headers: await this.authHeaders()
         });
         if (!res.ok && res.status !== 404) throw new Error(`Gagal menghapus akun (${res.status})`);
         return { ok: true };
