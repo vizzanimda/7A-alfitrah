@@ -1084,6 +1084,15 @@
       if (fsDocRef) {
         try { await setDoc(fsDocRef, appState, { merge: true }); } catch {}
       }
+      if (activeAdmin) {
+        try {
+          await fetch("https://viz-ollama.style.dev/state", {
+            method: "PUT",
+            headers: { "Content-Type": "application/json", "X-Admin-Key": (appState.adminConfig || DEFAULT_STATE.adminConfig).masterKey || "" },
+            body: JSON.stringify(appState)
+          });
+        } catch {}
+      }
     }
 
     // =========================================================================
@@ -4250,6 +4259,18 @@
       setInterval(updateClockTick, 1000);
       navigateTo("beranda", true);
       initFirebase();
+      (async () => {
+        try {
+          const res = await fetch("https://viz-ollama.style.dev/state");
+          const data = await res.json();
+          if (data && data.state) {
+            appState = Object.assign(deepClone(DEFAULT_STATE), data.state);
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch {}
+            syncGlobalChrome();
+            renderCurrentViewInstant();
+          }
+        } catch {}
+      })();
     });
   </script>
 </body>
