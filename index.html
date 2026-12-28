@@ -938,6 +938,23 @@
       border-color: rgba(255, 255, 255, 0.16) !important;
       color: #FFB37A !important;
     }
+  
+    /* Bubble chat tema gelap: tidak kusam */
+    body.theme-dark .chat-bubble-other,
+    body.theme-dark .chat-bubble-ai {
+      background: rgba(255, 255, 255, 0.09) !important;
+      border: 1px solid rgba(255, 255, 255, 0.14) !important;
+      color: #FFFFFF !important;
+      box-shadow: 0 4px 16px rgba(0,0,0,.35);
+    }
+    body.theme-dark .chat-bubble-me {
+      background: linear-gradient(160deg, #FF8A1E 0%, #F25C00 100%) !important;
+      border: 1px solid rgba(255, 179, 122, 0.55) !important;
+      color: #FFFFFF !important;
+      box-shadow: 0 4px 18px rgba(242, 92, 0, .35);
+    }
+    body.theme-dark .chat-bubble-other .md-body, body.theme-dark .chat-bubble-ai .md-body,
+    body.theme-dark .chat-bubble-me .md-body { color: #FFFFFF !important; }
   </style>
 </head>
 <body class="antialiased selection:bg-orange-500 selection:text-white">
