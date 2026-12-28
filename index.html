@@ -1040,7 +1040,7 @@
             const remote = snap.data();
             appState = Object.assign(deepClone(DEFAULT_STATE), remote);
             if (!appState.aiPublicConfig) appState.aiPublicConfig = deepClone(DEFAULT_STATE.aiPublicConfig);
-    if (!appState.aiPublicConfig.proxyUrl) appState.aiPublicConfig.proxyUrl = DEFAULT_STATE.aiPublicConfig.proxyUrl;
+            if (!appState.aiPublicConfig.proxyUrl) appState.aiPublicConfig.proxyUrl = DEFAULT_STATE.aiPublicConfig.proxyUrl;
             try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch {}
             syncGlobalChrome();
             renderCurrentViewInstant();
