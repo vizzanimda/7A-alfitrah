@@ -677,7 +677,8 @@
         { id: "o-4", tier: 2, role: "Sekretaris", person: "Muhammad Fathan Alghifari", icon: "📝", color: "#FB923C", style: "border", radius: "rounded-2xl", span: "1", desc: "Mencatat presensi, agenda kelas, dan pembaruan jadwal." },
         { id: "o-5", tier: 3, role: "Bendahara", person: "Cyko Adithia Zul Jabar", icon: "💎", color: "#F59E0B", style: "glass", radius: "rounded-2xl", span: "1", desc: "Mengelola kas kelas 7A secara transparan dan rapi." },
         { id: "o-6", tier: 3, role: "Seksi Kebersihan", person: "Bima Nugraha", icon: "🌿", color: "#10B981", style: "glass", radius: "rounded-2xl", span: "1", desc: "Memastikan regu piket berjalan tepat waktu setiap hari." },
-        { id: "o-7", tier: 3, role: "Seksi Keamanan", person: "Nayla Azzahra", icon: "🛡️", color: "#3B82F6", style: "border", radius: "rounded-2xl", span: "1", desc: "Menjaga ketertiban, kenyamanan, dan keamanan kelas." }
+        { id: "o-7", tier: 3, role: "Seksi Keamanan", person: "Nayla Azzahra", icon: "🛡️", color: "#3B82F6", style: "border", radius: "rounded-2xl", span: "1", desc: "Menjaga ketertiban, kenyamanan, dan keamanan kelas." },
+        { id: "o-8", tier: 3, role: "Seksi Peralatan", person: "", icon: "🧰", color: "#8B5CF6", style: "glass", radius: "rounded-2xl", span: "1", desc: "Mengelola spidol, penghapus, kabel proyektor, dan inventaris kelas 7A." }
       ],
       picket: {
         Senin: { members: ["Raka Pratama", "Alya Nabila"], tasks: "Menyapu lantai, menghapus papan tulis, merapikan meja guru" },
@@ -803,6 +804,10 @@
     if (Array.isArray(appState.orgStructure)) {
       const orgFix = { "Ibu Ratna Sari, S.Pd": "Muhammad Bhaita Rahmat, S. Pd", "Raka Pratama": "Vizzan Imda Nurrohman", "Alya Nabila": "Dicky Susanto", "Dimas Saputra": "Muhammad Fathan Alghifari", "Sinta Maharani": "Cyko Adithia Zul Jabar" };
       appState.orgStructure.forEach(o => { if (orgFix[o.person]) o.person = orgFix[o.person]; });
+      if (!appState.orgStructure.some(o => o.id === "o-8")) {
+        const peralatan = DEFAULT_STATE.orgStructure.find(o => o.id === "o-8");
+        if (peralatan) appState.orgStructure.push(deepClone(peralatan));
+      }
     }
     if (Array.isArray(appState.students) && appState.students.length === 26 && appState.students.every(s => s.role === "Anggota")) {
       appState.students = deepClone(DEFAULT_STATE.students);
@@ -1762,6 +1767,16 @@
                       customStyle = `border-top: 4px solid ${color};`;
                     }
 
+                    const members = String(b.person || "")
+                      .split(/[\n,]+/)
+                      .map((n) => n.trim())
+                      .filter(Boolean);
+                    const personHtml = members.length > 1
+                      ? `<div class="flex flex-wrap gap-1.5 mt-1.5">
+                          ${members.map((m) => `<span class="px-2.5 py-0.5 rounded-xl text-[11px] font-bold ${b.style === "gradient" ? "bg-white/25 text-white" : "glass-sub-lite text-[#1E1B18]"}">${escHtml(m)}</span>`).join("")}
+                        </div>`
+                      : `<h4 class="text-sm sm:text-base font-extrabold ${textCls} truncate">${escHtml(members[0] || "-")}</h4>`;
+
                     return `
                       <div class="stagger-target glass-card-lite ${radius} ${spanCls} p-4 flex flex-col justify-between gap-2.5" style="${customStyle}">
                         <div class="flex items-start justify-between gap-2.5">
@@ -1769,7 +1784,7 @@
                             <div class="w-10 h-10 rounded-2xl flex items-center justify-center text-lg shrink-0" style="background: ${b.style === "gradient" ? "rgba(255,255,255,0.22)" : color + "22"};">${escHtml(b.icon || "⭐")}</div>
                             <div class="min-w-0">
                               <span class="text-[10px] font-extrabold uppercase tracking-wider ${b.style === "gradient" ? "text-white/90" : ""}" style="${b.style === "gradient" ? "" : `color:${color}`}">${escHtml(b.role)}</span>
-                              <h4 class="text-sm sm:text-base font-extrabold ${textCls} truncate">${escHtml(b.person)}</h4>
+                              ${personHtml}
                             </div>
                           </div>
                           ${canEdit ? `
@@ -3191,8 +3206,8 @@
                 <input id="orgRoleInput" type="text" value="${escHtml(existing?.role || "")}" placeholder="Ketua Kelas" class="glass-input w-full rounded-xl px-3 py-2 text-sm" />
               </div>
               <div>
-                <label class="block text-xs font-bold text-[#574E47] mb-1">Pemegang Jabatan</label>
-                <input id="orgPersonInput" type="text" value="${escHtml(existing?.person || "")}" placeholder="Raka Pratama" class="glass-input w-full rounded-xl px-3 py-2 text-sm" />
+                <label class="block text-xs font-bold text-[#574E47] mb-1">Pemegang Jabatan <span class="font-normal text-[10px]">(pisahkan koma jika &gt; 1)</span></label>
+                <textarea id="orgPersonInput" rows="2" placeholder="Contoh: Bima, Fajar, Keisha" class="glass-input w-full rounded-xl px-3 py-2 text-sm">${escHtml(existing?.person || "")}</textarea>
               </div>
             </div>
             <div class="grid grid-cols-3 gap-2">
