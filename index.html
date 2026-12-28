@@ -92,6 +92,12 @@
       contain: layout style;
     }
 
+    .glass-card-lite-open {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.74) 0%, rgba(255, 248, 241, 0.48) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.74);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.86);
+    }
+
     .glass-sub-lite {
       background: linear-gradient(145deg, rgba(255, 255, 255, 0.68) 0%, rgba(255, 249, 243, 0.42) 100%);
       border: 1px solid rgba(255, 255, 255, 0.68);
@@ -267,7 +273,7 @@
       transform: scale(1);
     }
 
-    /* ==================== 7. CHAT KOMUNITAS, MEDIA LAZY & BADGE NOTIFIKASI ==================== */
+    /* ==================== 7. CHAT KOMUNITAS, MEDIA LAZY, POPOVER FOTO & ANIMASI ALA GEMINI ==================== */
     .chat-bubble-me {
       background: linear-gradient(135deg, #FF6A00 0%, #FF943D 100%);
       color: #FFFFFF;
@@ -281,9 +287,167 @@
     }
 
     .chat-bubble-ai {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.90) 0%, rgba(255, 236, 218, 0.78) 100%);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 238, 222, 0.80) 100%);
       color: var(--ink-primary);
-      border: 1.5px solid rgba(255, 122, 26, 0.52);
+      border: 1.5px solid rgba(255, 122, 26, 0.46);
+    }
+
+    /* Styling Rich Markdown di Bubble Chat (.md-body) */
+    .md-body {
+      line-height: 1.55;
+      word-break: break-word;
+    }
+    .md-body strong { font-weight: 800; }
+    .md-body em { font-style: italic; }
+    .md-body del { text-decoration: line-through; opacity: 0.78; }
+    .md-body p { margin: 0.28rem 0; }
+    .md-body p:first-child { margin-top: 0; }
+    .md-body p:last-child { margin-bottom: 0; }
+    .md-body .md-h1 { font-size: 1.06em; font-weight: 800; margin: 0.45rem 0 0.2rem; line-height: 1.3; }
+    .md-body .md-h2 { font-size: 0.99em; font-weight: 800; margin: 0.4rem 0 0.18rem; line-height: 1.3; }
+    .md-body .md-h3 { font-size: 0.93em; font-weight: 800; margin: 0.34rem 0 0.15rem; line-height: 1.3; color: #C2410C; }
+    .chat-bubble-me .md-body .md-h3 { color: #FFFFFF; }
+    .md-body ul.md-list,
+    .md-body ol.md-list {
+      margin: 0.28rem 0;
+      padding-left: 1.25rem;
+    }
+    .md-body ul.md-list { list-style-type: disc; }
+    .md-body ol.md-list { list-style-type: decimal; }
+    .md-body .md-list li { margin: 0.14rem 0; }
+    .md-body .md-list li::marker { color: #EA580C; font-weight: 700; }
+    .chat-bubble-me .md-body .md-list li::marker { color: rgba(255, 255, 255, 0.92); }
+    .md-body blockquote.md-quote {
+      margin: 0.32rem 0;
+      padding: 0.32rem 0.65rem;
+      border-left: 3px solid #FF6A00;
+      background: rgba(255, 106, 0, 0.08);
+      border-radius: 0.35rem 0.75rem 0.75rem 0.35rem;
+      font-style: italic;
+    }
+    .chat-bubble-me .md-body blockquote.md-quote {
+      border-left-color: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.17);
+    }
+    .md-body code.md-inline-code {
+      padding: 0.08rem 0.38rem;
+      border-radius: 0.38rem;
+      background: rgba(255, 106, 0, 0.14);
+      color: #9A3412;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.86em;
+      font-weight: 600;
+    }
+    .chat-bubble-me .md-body code.md-inline-code {
+      background: rgba(255, 255, 255, 0.24);
+      color: #FFFFFF;
+    }
+    .md-body .md-code-block {
+      margin: 0.42rem 0;
+      border-radius: 0.9rem;
+      overflow: hidden;
+      background: #1E1B18;
+      color: #FFF7ED;
+      border: 1px solid rgba(255, 154, 60, 0.32);
+    }
+    .md-body .md-code-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.3rem 0.65rem;
+      background: rgba(255, 255, 255, 0.07);
+      font-size: 10px;
+      font-weight: 700;
+      color: #FDBA74;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .md-body .md-copy-btn {
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFF7ED;
+      border-radius: 0.45rem;
+      padding: 0.14rem 0.5rem;
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .md-body .md-copy-btn:active { transform: scale(0.95); }
+    .md-body .md-code-block pre {
+      margin: 0;
+      padding: 0.62rem 0.75rem;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11.5px;
+      line-height: 1.5;
+      white-space: pre;
+    }
+    .md-body hr.md-hr {
+      border: none;
+      border-top: 1px solid rgba(255, 106, 0, 0.25);
+      margin: 0.45rem 0;
+    }
+    .chat-bubble-me .md-body hr.md-hr {
+      border-top-color: rgba(255, 255, 255, 0.42);
+    }
+    .md-body a.md-link {
+      color: #C2410C;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .chat-bubble-me .md-body a.md-link {
+      color: #FFFFFF;
+    }
+    .md-body .md-table-wrap {
+      margin: 0.42rem 0;
+      overflow-x: auto;
+      border-radius: 0.75rem;
+      border: 1px solid rgba(255, 149, 64, 0.35);
+      background: rgba(255, 255, 255, 0.62);
+    }
+    .chat-bubble-me .md-body .md-table-wrap {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.4);
+    }
+    .md-body table.md-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88em;
+    }
+    .md-body table.md-table th,
+    .md-body table.md-table td {
+      padding: 0.32rem 0.55rem;
+      border-bottom: 1px solid rgba(255, 149, 64, 0.22);
+      text-align: left;
+      vertical-align: top;
+    }
+    .md-body table.md-table th {
+      font-weight: 800;
+      background: rgba(255, 106, 0, 0.12);
+    }
+    .chat-bubble-me .md-body table.md-table th {
+      background: rgba(255, 255, 255, 0.2);
+    }
+    .chat-bubble-me .md-body table.md-table th,
+    .chat-bubble-me .md-body table.md-table td {
+      border-bottom-color: rgba(255, 255, 255, 0.22);
+    }
+    .md-body table.md-table tr:last-child td { border-bottom: none; }
+    .md-body .md-mention-ai {
+      padding: 0.05rem 0.36rem;
+      border-radius: 0.38rem;
+      background: rgba(255, 106, 0, 0.18);
+      color: #9A3412;
+      font-weight: 800;
+    }
+    .chat-bubble-me .md-body .md-mention-ai {
+      background: rgba(255, 255, 255, 0.24);
+      color: #FFFFFF;
+    }
+
+    /* Toolbar Markdown Ringkas */
+    .md-toolbar {
+      animation: attachPopIn 150ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     .notif-cat-pengumuman { background: rgba(249, 115, 22, 0.18); color: #9a3412; }
@@ -302,20 +466,132 @@
       opacity: 1;
     }
 
-    @keyframes aiTypingBounce {
-      0%, 80%, 100% { transform: translateY(0); opacity: 0.45; }
-      40% { transform: translateY(-4px); opacity: 1; }
+    /* Menu Popover Lampiran Foto (Upload / Kamera) */
+    .attach-popover {
+      position: absolute;
+      bottom: calc(100% + 10px);
+      left: 0;
+      z-index: 45;
+      min-width: 210px;
+      transform-origin: bottom left;
+      animation: attachPopIn 170ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
-    .ai-typing-dot {
-      width: 6px;
-      height: 6px;
+
+    @keyframes attachPopIn {
+      0% {
+        opacity: 0;
+        transform: translateY(6px) scale(0.95);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Animasi Sparkle Gemini + Shimmer Bars + Kursor Mengetik (GPU-Only) */
+    .gemini-sparkle-spin {
+      animation: geminiSparkleSpin 2.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+      transform-origin: center;
+      will-change: transform, opacity;
+    }
+
+    @keyframes geminiSparkleSpin {
+      0% {
+        transform: rotate(0deg) scale(0.88);
+        opacity: 0.78;
+      }
+      50% {
+        transform: rotate(180deg) scale(1.16);
+        opacity: 1;
+      }
+      100% {
+        transform: rotate(360deg) scale(0.88);
+        opacity: 0.78;
+      }
+    }
+
+    .gemini-shimmer-bar {
+      position: relative;
+      height: 11px;
       border-radius: 9999px;
-      background: #FF6A00;
-      display: inline-block;
-      animation: aiTypingBounce 1.1s infinite ease-in-out;
+      overflow: hidden;
+      background: linear-gradient(90deg, rgba(255, 138, 43, 0.22) 0%, rgba(255, 209, 148, 0.38) 50%, rgba(255, 138, 43, 0.16) 100%);
     }
-    .ai-typing-dot:nth-child(2) { animation-delay: 0.16s; }
-    .ai-typing-dot:nth-child(3) { animation-delay: 0.32s; }
+
+    .gemini-shimmer-bar::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      transform: translateX(-100%);
+      background: linear-gradient(
+        105deg,
+        rgba(255, 255, 255, 0) 15%,
+        rgba(255, 255, 255, 0.85) 48%,
+        rgba(255, 154, 60, 0.35) 66%,
+        rgba(255, 255, 255, 0) 85%
+      );
+      animation: geminiShimmerSweep 1.25s ease-in-out infinite;
+    }
+
+    .gemini-shimmer-bar:nth-child(2)::after {
+      animation-delay: 0.16s;
+    }
+
+    .gemini-shimmer-bar:nth-child(3)::after {
+      animation-delay: 0.32s;
+    }
+
+    @keyframes geminiShimmerSweep {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+
+    .gemini-thinking-text {
+      animation: geminiTextFade 1.8s ease-in-out infinite;
+    }
+
+    @keyframes geminiTextFade {
+      0%, 100% { opacity: 0.65; }
+      50% { opacity: 1; }
+    }
+
+    .gemini-typing-cursor {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 9999px;
+      margin-left: 4px;
+      vertical-align: middle;
+      background: linear-gradient(135deg, #FF5E00 0%, #FFB347 100%);
+      animation: geminiCursorPulse 0.82s ease-in-out infinite;
+      will-change: transform, opacity;
+    }
+
+    @keyframes geminiCursorPulse {
+      0%, 100% {
+        opacity: 1;
+        transform: scale(1.1);
+      }
+      50% {
+        opacity: 0.35;
+        transform: scale(0.7);
+      }
+    }
+
+    .gemini-msg-enter {
+      animation: geminiMsgEnter 240ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes geminiMsgEnter {
+      0% {
+        opacity: 0;
+        transform: translateY(7px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
 
     ::-webkit-scrollbar { width: 5px; height: 5px; }
     ::-webkit-scrollbar-thumb { background: rgba(255, 115, 29, 0.32); border-radius: 9999px; }
@@ -323,11 +599,15 @@
 
     /* ==================== 8. AKSESIBILITAS REDUCED MOTION ==================== */
     @media (prefers-reduced-motion: reduce) {
-      .skeleton-box::after {
+      .skeleton-box::after,
+      .gemini-shimmer-bar::after {
         animation: none;
         display: none;
       }
-      .stagger-card {
+      .stagger-card,
+      .gemini-msg-enter,
+      .attach-popover,
+      .md-toolbar {
         transform: none;
         animation: reducedFadeIn 180ms ease forwards;
       }
@@ -344,7 +624,9 @@
       .dyn-modal-panel {
         transform: none !important;
       }
-      .ai-typing-dot {
+      .gemini-sparkle-spin,
+      .gemini-typing-cursor,
+      .gemini-thinking-text {
         animation: none;
       }
     }
@@ -515,10 +797,6 @@
   <div id="modalRoot"></div>
 
   <!-- ==================== SCRIPT UTAMA PORTAL KELAS 7A ==================== -->
-  <script>
-    var __firebase_config = {"apiKey":"AIzaSyDRcyS8m96cykTLiXxAdPtvqHcKXgON-mI","authDomain":"class-project-5cbbb.firebaseapp.com","projectId":"class-project-5cbbb","storageBucket":"class-project-5cbbb.firebasestorage.app","messagingSenderId":"219489398334","appId":"1:219489398334:web:997fd45202b9ce03336b6f"};
-    var __app_id = "portal-kelas-7a";
-  </script>
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
@@ -577,6 +855,18 @@
       }
     };
 
+    const MD_FORMAT_MAP = {
+      bold: { prefix: "**", suffix: "**", placeholder: "teks tebal" },
+      italic: { prefix: "*", suffix: "*", placeholder: "teks miring" },
+      underscore: { prefix: "_", suffix: "_", placeholder: "teks miring" },
+      bolditalic: { prefix: "***", suffix: "***", placeholder: "tebal miring" },
+      strike: { prefix: "~~", suffix: "~~", placeholder: "teks dicoret" },
+      code: { prefix: "`", suffix: "`", placeholder: "kode" },
+      codeblock: { prefix: "\n```\n", suffix: "\n```\n", placeholder: "tulis kode di sini" },
+      list: { prefix: "- ", suffix: "", placeholder: "poin daftar" },
+      quote: { prefix: "> ", suffix: "", placeholder: "kutipan" }
+    };
+
     const DEFAULT_STATE = {
       eraportUrl: "https://eraport.kelas7a.sch.id",
       eraportNewTab: true,
@@ -615,7 +905,7 @@
       schedule: {
         Senin: [
           { id: "sc-1", time: "07:00 - 07:45", subject: "Upacara Bendera", teacher: "Wali Kelas 7A", items: "Topi, dasi, ikat pinggang lengkap" },
-          { id: "sc-2", time: "07:45 - 09:05", subject: "Matematika", teacher: "Muhammad Bhaita Rahmat, S. Pd", items: "Buku paket Matematika, buku kotak, penggaris" },
+          { id: "sc-2", time: "07:45 - 09:05", subject: "Matematika", teacher: "Ibu Ratna Sari, S.Pd", items: "Buku paket Matematika, buku kotak, penggaris" },
           { id: "sc-3", time: "09:25 - 10:45", subject: "Bahasa Indonesia", teacher: "Bapak Hendra, M.Pd", items: "Buku paket, kamus saku, buku catatan" },
           { id: "sc-4", time: "10:45 - 12:05", subject: "IPA Terpadu", teacher: "Ibu Dewi Lestari, S.Pd", items: "Buku paket IPA, LKS, jas lab (bila praktik)" }
         ],
@@ -643,42 +933,23 @@
         ]
       },
       students: [
-        { id: "s-1", absen: 1, name: "ABHIMANA ARYASTYA SUMIRAT", gender: "L", role: "Anggota" },
-        { id: "s-2", absen: 2, name: "ABID FYAR AYYASY", gender: "L", role: "Anggota" },
-        { id: "s-3", absen: 3, name: "ANDRA ALFIAN YUSUF", gender: "L", role: "Anggota" },
-        { id: "s-4", absen: 4, name: "ANDRE ALFIAN YUSUF", gender: "L", role: "Anggota" },
-        { id: "s-5", absen: 5, name: "ATHARIZ FAVIAN CHALIEF", gender: "L", role: "Anggota" },
-        { id: "s-6", absen: 6, name: "CYKO ADITHIA ZUL JABAR", gender: "L", role: "Bendahara" },
-        { id: "s-7", absen: 7, name: "DICKY SUSANTO", gender: "L", role: "Wakil Ketua" },
-        { id: "s-8", absen: 8, name: "FAIZ ABDUL AZIZ", gender: "L", role: "Anggota" },
-        { id: "s-9", absen: 9, name: "HADAYA RADITIA ALBAR", gender: "L", role: "Anggota" },
-        { id: "s-10", absen: 10, name: "HAFIZH NAUFAL SUPRIYONO", gender: "L", role: "Anggota" },
-        { id: "s-11", absen: 11, name: "HARUN", gender: "L", role: "Anggota" },
-        { id: "s-12", absen: 12, name: "MUHAMMAD AHZA ADINATA", gender: "L", role: "Anggota" },
-        { id: "s-13", absen: 13, name: "MUHAMMAD ALIF WAHYUDI", gender: "L", role: "Anggota" },
-        { id: "s-14", absen: 14, name: "MUHAMMAD DAREL ABBIYU RESTIAWAN", gender: "L", role: "Anggota" },
-        { id: "s-15", absen: 15, name: "MUHAMMAD FATHAN ALGHIFARI", gender: "L", role: "Sekretaris" },
-        { id: "s-16", absen: 16, name: "MUHAMMAD IQBAL AL KAUTSAR", gender: "L", role: "Anggota" },
-        { id: "s-17", absen: 17, name: "MUHAMAD IZZI NUFAIL", gender: "L", role: "Anggota" },
-        { id: "s-18", absen: 18, name: "MUHAMMAD RAKA FATHIR", gender: "L", role: "Anggota" },
-        { id: "s-19", absen: 19, name: "MUHAMAD DAFA ALBIANSYAH", gender: "L", role: "Anggota" },
-        { id: "s-20", absen: 20, name: "MUHAMAD RIZKY FADHILLAH", gender: "L", role: "Anggota" },
-        { id: "s-21", absen: 21, name: "MUHAMMAD HANIF IQFAN PRAKOSO", gender: "L", role: "Anggota" },
-        { id: "s-22", absen: 22, name: "RADEN MUHAMMAD DHIRGAM ADHYSATYA A", gender: "L", role: "Anggota" },
-        { id: "s-23", absen: 23, name: "RIZKI ARDIANSYAH", gender: "L", role: "Anggota" },
-        { id: "s-24", absen: 24, name: "RIVANO ENANDA FARES", gender: "L", role: "Anggota" },
-        { id: "s-25", absen: 25, name: "SALMAN AL PARISI NOVEBIAN", gender: "L", role: "Anggota" },
-        { id: "s-26", absen: 26, name: "VIZZAN IMDA NURROHMAN", gender: "L", role: "Ketua Kelas" }
+        { id: "s-1", absen: 1, name: "Raka Pratama", gender: "L", role: "Ketua Kelas" },
+        { id: "s-2", absen: 2, name: "Alya Nabila", gender: "P", role: "Wakil Ketua" },
+        { id: "s-3", absen: 3, name: "Dimas Saputra", gender: "L", role: "Sekretaris" },
+        { id: "s-4", absen: 4, name: "Sinta Maharani", gender: "P", role: "Bendahara" },
+        { id: "s-5", absen: 5, name: "Bima Nugraha", gender: "L", role: "Seksi Kebersihan" },
+        { id: "s-6", absen: 6, name: "Nayla Azzahra", gender: "P", role: "Seksi Keamanan" },
+        { id: "s-7", absen: 7, name: "Fajar Ramadhan", gender: "L", role: "Anggota" },
+        { id: "s-8", absen: 8, name: "Keisha Putri", gender: "P", role: "Anggota" }
       ],
       orgStructure: [
         { id: "o-1", tier: 1, role: "Wali Kelas 7A", person: "Ibu Ratna Sari, S.Pd", icon: "🌟", color: "#EA580C", style: "gradient", radius: "rounded-3xl", span: "2", desc: "Pembina utama, pembimbing akademik, dan wali kelas 7A." },
-        { id: "o-2", tier: 2, role: "Ketua Kelas", person: "Vizzan Imda Nurrohman", icon: "👑", color: "#FF6A00", style: "glass", radius: "rounded-3xl", span: "1", desc: "Memimpin koordinasi kelas dan pemegang kunci utama Mode Admin." },
-        { id: "o-3", tier: 2, role: "Wakil Ketua", person: "Dicky Susanto", icon: "⚡", color: "#F97316", style: "glass", radius: "rounded-3xl", span: "1", desc: "Membantu tugas ketua kelas serta mengoordinasi kegiatan harian." },
-        { id: "o-4", tier: 2, role: "Sekretaris", person: "Muhammad Fathan Alghifari", icon: "📝", color: "#FB923C", style: "border", radius: "rounded-2xl", span: "1", desc: "Mencatat presensi, agenda kelas, dan pembaruan jadwal." },
-        { id: "o-5", tier: 3, role: "Bendahara", person: "Cyko Adithia Zul Jabar", icon: "💎", color: "#F59E0B", style: "glass", radius: "rounded-2xl", span: "1", desc: "Mengelola kas kelas 7A secara transparan dan rapi." },
+        { id: "o-2", tier: 2, role: "Ketua Kelas", person: "Raka Pratama", icon: "👑", color: "#FF6A00", style: "glass", radius: "rounded-3xl", span: "1", desc: "Memimpin koordinasi kelas dan pemegang kunci utama Mode Admin." },
+        { id: "o-3", tier: 2, role: "Wakil Ketua", person: "Alya Nabila", icon: "⚡", color: "#F97316", style: "glass", radius: "rounded-3xl", span: "1", desc: "Membantu tugas ketua kelas serta mengoordinasi kegiatan harian." },
+        { id: "o-4", tier: 2, role: "Sekretaris", person: "Dimas Saputra", icon: "📝", color: "#FB923C", style: "border", radius: "rounded-2xl", span: "1", desc: "Mencatat presensi, agenda kelas, dan pembaruan jadwal." },
+        { id: "o-5", tier: 3, role: "Bendahara", person: "Sinta Maharani", icon: "💎", color: "#F59E0B", style: "glass", radius: "rounded-2xl", span: "1", desc: "Mengelola kas kelas 7A secara transparan dan rapi." },
         { id: "o-6", tier: 3, role: "Seksi Kebersihan", person: "Bima Nugraha", icon: "🌿", color: "#10B981", style: "glass", radius: "rounded-2xl", span: "1", desc: "Memastikan regu piket berjalan tepat waktu setiap hari." },
-        { id: "o-7", tier: 3, role: "Seksi Keamanan", person: "Nayla Azzahra", icon: "🛡️", color: "#3B82F6", style: "border", radius: "rounded-2xl", span: "1", desc: "Menjaga ketertiban, kenyamanan, dan keamanan kelas." },
-        { id: "o-8", tier: 3, role: "Seksi Peralatan", person: "", icon: "🧰", color: "#8B5CF6", style: "glass", radius: "rounded-2xl", span: "1", desc: "Mengelola spidol, penghapus, kabel proyektor, dan inventaris kelas 7A." }
+        { id: "o-7", tier: 3, role: "Seksi Keamanan", person: "Nayla Azzahra", icon: "🛡️", color: "#3B82F6", style: "border", radius: "rounded-2xl", span: "1", desc: "Menjaga ketertiban, kenyamanan, dan keamanan kelas." }
       ],
       picket: {
         Senin: { members: ["Raka Pratama", "Alya Nabila"], tasks: "Menyapu lantai, menghapus papan tulis, merapikan meja guru" },
@@ -742,7 +1013,7 @@
           sender: "AI 7A",
           role: "Asisten AI Kelas",
           isAI: true,
-          text: "Halo teman-teman **Kelas 7A**! Aku **AI 7A**, asisten pintar grup kalian. Ketik `@AI` atau aktifkan tombol **Tanya AI** kalau mau cek jadwal besok, regu piket, atau butuh bantuan PR ya!",
+          text: "Halo teman-teman **Kelas 7A**! Aku **AI 7A**, asisten pintar grup kalian. Ketik `@AI`, kirim foto soal, atau pakai format *Markdown* seperti *miring*, **tebal**, ~~coret~~, dan `kode` — lalu aktifkan tombol **Tanya AI** kalau mau cek jadwal besok, regu piket, atau bantuan PR ya!",
           createdAt: "2026-12-28 08:00 WIB"
         }
       ]
@@ -798,20 +1069,6 @@
     }
 
     let appState = loadLocalState();
-    if (Array.isArray(appState.students) && appState.students.length === 8 && appState.students[0]?.name === "Raka Pratama") {
-      appState.students = deepClone(DEFAULT_STATE.students);
-    }
-    if (Array.isArray(appState.orgStructure)) {
-      const orgFix = { "Ibu Ratna Sari, S.Pd": "Muhammad Bhaita Rahmat, S. Pd", "Raka Pratama": "Vizzan Imda Nurrohman", "Alya Nabila": "Dicky Susanto", "Dimas Saputra": "Muhammad Fathan Alghifari", "Sinta Maharani": "Cyko Adithia Zul Jabar" };
-      appState.orgStructure.forEach(o => { if (orgFix[o.person]) o.person = orgFix[o.person]; });
-      if (!appState.orgStructure.some(o => o.id === "o-8")) {
-        const peralatan = DEFAULT_STATE.orgStructure.find(o => o.id === "o-8");
-        if (peralatan) appState.orgStructure.push(deepClone(peralatan));
-      }
-    }
-    if (Array.isArray(appState.students) && appState.students.length === 26 && appState.students.every(s => s.role === "Anggota")) {
-      appState.students = deepClone(DEFAULT_STATE.students);
-    }
     if (!appState.aiPublicConfig) appState.aiPublicConfig = deepClone(DEFAULT_STATE.aiPublicConfig);
     if (!appState.aiPublicConfig.proxyUrl) appState.aiPublicConfig.proxyUrl = DEFAULT_STATE.aiPublicConfig.proxyUrl;
     let aiLocalSecret = loadLocalAISecret();
@@ -828,7 +1085,7 @@
           {
             id: "bot-welcome",
             role: "assistant",
-            text: "Halo! Aku **AI 7A** versi privat. Obrolan di sini terpisah dari grup Komunitas, jadi kamu bebas tanya jadwal besok, regu piket, atau minta bantuan PR tanpa mengganggu grup kelas!",
+            text: "Halo! Aku **AI 7A** versi privat. Obrolan di sini terpisah dari grup Komunitas — kamu bisa tanya jadwal besok, kirim foto soal lewat tombol **+**, atau pakai format *Markdown* (`*miring*`, `_miring_`, **tebal**, ~~coret~~, dan `kode`)!",
             createdAt: "Siap membantu"
           }
         ];
@@ -837,18 +1094,167 @@
       try {
         localStorage.setItem(PREFS_KEY, JSON.stringify({
           alarmConfig, checklistState, readNotifIds, notifPrefs, commSenderName,
-          chatbotMessages: chatbotMessages.slice(-40)
+          chatbotMessages: chatbotMessages.slice(-30)
         }));
-      } catch {}
+      } catch {
+        // Jika localStorage penuh karena gambar base64 lama, bersihkan imageData lama lalu simpan ulang
+        try {
+          const trimmed = chatbotMessages.slice(-20).map((m, idx, arr) =>
+            idx < arr.length - 4 && m.imageData ? { ...m, imageData: null } : m
+          );
+          localStorage.setItem(PREFS_KEY, JSON.stringify({
+            alarmConfig, checklistState, readNotifIds, notifPrefs, commSenderName,
+            chatbotMessages: trimmed
+          }));
+        } catch {}
+      }
     }
 
     // Pengaturan pembatasan (Rate Limit Protection) untuk semua permintaan AI
-    const AI_COOLDOWN_MS = 8000;      // Jeda minimal 8 detik antar pertanyaan AI
-    const AI_MAX_PER_MINUTE = 5;      // Maksimal 5 pertanyaan per 60 detik per perangkat
+    const AI_COOLDOWN_MS = 8000;
+    const AI_MAX_PER_MINUTE = 5;
     let aiLastCallAt = 0;
     let aiRecentCallTimestamps = [];
     let chatbotAbortController = null;
     let chatbotIsTyping = false;
+    let chatbotThinkingTimer = null;
+    let chatbotThinkingIdx = 0;
+    let chatbotActiveTypewriter = null;
+    let commActiveTypewriter = null;
+    let commThinkingTimer = null;
+    let commThinkingIdx = 0;
+
+    // Lampiran foto & state toolbar format sementara untuk Chatbot & Komunitas
+    let pendingChatbotImage = null;
+    let pendingCommImage = null;
+    let activeAttachMenu = null;
+    let activeMdToolbar = null;
+
+    const THINKING_PHRASES = [
+      "Sedang berpikir...",
+      "Memahami pertanyaanmu...",
+      "Mengecek data Kelas 7A...",
+      "Menyusun jawaban terbaik..."
+    ];
+
+    const THINKING_PHRASES_IMAGE = [
+      "Menganalisis foto...",
+      "Membaca detail gambar...",
+      "Memahami isi pertanyaanmu...",
+      "Menyusun penjelasan rapi..."
+    ];
+
+    let chatbotThinkingHasImage = false;
+    let commThinkingHasImage = false;
+
+    function getGeminiSparkleSvg(sizeCls = "w-4 h-4", spinning = false) {
+      const gid = spinning ? "gSparkSpin" : "gSparkIdle";
+      return `
+        <svg class="${sizeCls} shrink-0 ${spinning ? "gemini-sparkle-spin" : ""}" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="${gid}" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FF5E00"/>
+              <stop offset="55%" stop-color="#FF9A3C"/>
+              <stop offset="100%" stop-color="#FFD166"/>
+            </linearGradient>
+          </defs>
+          <path d="M12 2C12.35 7.45 16.55 11.65 22 12C16.55 12.35 12.35 16.55 12 22C11.65 16.55 7.45 12.35 2 12C7.45 11.65 11.65 7.45 12 2Z" fill="url(#${gid})"/>
+        </svg>
+      `;
+    }
+
+    function buildGeminiThinkingHTML(labelText, idPrefix) {
+      return `
+        <div class="flex flex-col items-start gap-1.5 gemini-msg-enter">
+          <div class="flex items-center gap-1.5 px-1">
+            ${getGeminiSparkleSvg("w-4 h-4", true)}
+            <span class="text-[11px] font-extrabold text-orange-700">AI 7A</span>
+            <span id="${idPrefix}ThinkingLabel" class="gemini-thinking-text text-[11px] font-semibold text-[#574E47]">${escHtml(labelText)}</span>
+          </div>
+          <div class="chat-bubble-ai rounded-3xl rounded-tl-md w-[235px] sm:w-[290px] px-4 py-3.5 space-y-2">
+            <div class="gemini-shimmer-bar" style="width: 92%"></div>
+            <div class="gemini-shimmer-bar" style="width: 74%"></div>
+            <div class="gemini-shimmer-bar" style="width: 50%"></div>
+          </div>
+        </div>
+      `;
+    }
+
+    // Typewriter halus 60fps ala Gemini (berfungsi baik untuk SSE streaming maupun respon JSON utuh)
+    function createSmoothTypewriter(onRender, onDone) {
+      let targetText = "";
+      let shownLen = 0;
+      let doneReceiving = false;
+      let rafId = null;
+      let lastTs = 0;
+      let cancelled = false;
+
+      const step = (ts) => {
+        if (cancelled) return;
+        if (!lastTs) lastTs = ts;
+        const elapsed = ts - lastTs;
+
+        if (elapsed >= 26) {
+          lastTs = ts;
+          const remaining = targetText.length - shownLen;
+          if (remaining > 0) {
+            // Kecepatan adaptif: terasa mengetik halus namun tidak ketinggalan jika stream sangat cepat
+            let chunk = 2;
+            if (remaining > 220) chunk = 16;
+            else if (remaining > 120) chunk = 10;
+            else if (remaining > 60) chunk = 6;
+            else if (remaining > 25) chunk = 4;
+            else chunk = doneReceiving ? 3 : 2;
+
+            let nextLen = Math.min(targetText.length, shownLen + chunk);
+            // Jangan potong di tengah surrogate pair emoji
+            if (nextLen < targetText.length) {
+              const code = targetText.charCodeAt(nextLen - 1);
+              if (code >= 0xD800 && code <= 0xDBFF) nextLen += 1;
+            }
+            shownLen = nextLen;
+            onRender(targetText.slice(0, shownLen), true);
+          } else if (doneReceiving) {
+            rafId = null;
+            onRender(targetText, false);
+            if (onDone) onDone(targetText);
+            return;
+          }
+        }
+        rafId = requestAnimationFrame(step);
+      };
+
+      const ensureLoop = () => {
+        if (!rafId && !cancelled) {
+          rafId = requestAnimationFrame(step);
+        }
+      };
+
+      return {
+        push(fullText) {
+          if (cancelled) return;
+          targetText = String(fullText || "");
+          ensureLoop();
+        },
+        finish(finalText) {
+          if (cancelled) return;
+          if (typeof finalText === "string") targetText = finalText;
+          doneReceiving = true;
+          ensureLoop();
+        },
+        cancel() {
+          cancelled = true;
+          if (rafId) {
+            cancelAnimationFrame(rafId);
+            rafId = null;
+          }
+          return targetText.slice(0, shownLen);
+        },
+        getDisplayed() {
+          return targetText.slice(0, shownLen);
+        }
+      };
+    }
 
     function checkAIRateLimit() {
       const now = Date.now();
@@ -956,9 +1362,7 @@
 
     function buildChatCompletionsUrl(rawBaseUrl, rawProxyUrl) {
       const proxy = String(rawProxyUrl || "").trim().replace(/\/+$/, "");
-      if (proxy) {
-        return proxy;
-      }
+      if (proxy) return proxy;
       const base = normalizeOpenAIBaseUrl(rawBaseUrl);
       if (!base) return "";
       return `${base}/chat/completions`;
@@ -1090,7 +1494,7 @@
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch {}
       saveLocalPrefs();
       syncGlobalChrome();
-      if (fsDocRef && activeAdmin) {
+      if (fsDocRef) {
         try { await setDoc(fsDocRef, appState, { merge: true }); } catch {}
       }
     }
@@ -1260,6 +1664,8 @@
       if (!PAGE_TITLES[viewName]) viewName = "beranda";
       const token = ++navToken;
       currentView = viewName;
+      activeAttachMenu = null;
+      activeMdToolbar = null;
 
       document.querySelectorAll("[data-nav]").forEach((btn) => {
         btn.classList.toggle("active", btn.dataset.nav === viewName);
@@ -1306,11 +1712,13 @@
           case "chatbot":
             root.innerHTML = buildChatbotHTML();
             attachPassiveScrollOnChatbot();
+            renderPendingChatImagePreview("chatbot");
             scrollChatbotToBottom();
             break;
           case "komunitas":
             root.innerHTML = buildKomunitasHTML();
             attachPassiveScrollOnChat();
+            renderPendingChatImagePreview("komunitas");
             scrollChatToBottom();
             break;
         }
@@ -1413,6 +1821,209 @@
       showToast(`Mengarahkan ke subdomain E-Raport (${getSafeHostname(url)})...`);
       return true;
     };
+
+    // =========================================================================
+    // 6.5 HELPER LAMPIRAN FOTO & TOOLBAR MARKDOWN (UPLOAD, KAMERA, PASTE, FORMAT)
+    // =========================================================================
+    window.toggleAttachMenu = (scope, ev) => {
+      ev?.stopPropagation?.();
+      activeAttachMenu = activeAttachMenu === scope ? null : scope;
+      const botPop = document.getElementById("chatbotAttachPopover");
+      const commPop = document.getElementById("commAttachPopover");
+      if (botPop) botPop.classList.toggle("hidden", activeAttachMenu !== "chatbot");
+      if (commPop) commPop.classList.toggle("hidden", activeAttachMenu !== "komunitas");
+    };
+
+    window.closeAttachMenus = () => {
+      activeAttachMenu = null;
+      document.getElementById("chatbotAttachPopover")?.classList.add("hidden");
+      document.getElementById("commAttachPopover")?.classList.add("hidden");
+    };
+
+    window.toggleMdToolbar = (scope) => {
+      activeMdToolbar = activeMdToolbar === scope ? null : scope;
+      const botBar = document.getElementById("chatbotMdToolbar");
+      const commBar = document.getElementById("commMdToolbar");
+      const botBtn = document.getElementById("chatbotMdBtn");
+      const commBtn = document.getElementById("commMdBtn");
+      if (botBar) botBar.classList.toggle("hidden", activeMdToolbar !== "chatbot");
+      if (commBar) commBar.classList.toggle("hidden", activeMdToolbar !== "komunitas");
+      if (botBtn) {
+        botBtn.classList.toggle("btn-orange", activeMdToolbar === "chatbot");
+        botBtn.classList.toggle("btn-glass", activeMdToolbar !== "chatbot");
+      }
+      if (commBtn) {
+        commBtn.classList.toggle("btn-orange", activeMdToolbar === "komunitas");
+        commBtn.classList.toggle("btn-glass", activeMdToolbar !== "komunitas");
+      }
+    };
+
+    window.applyMdFormat = (scope, type) => {
+      const spec = MD_FORMAT_MAP[type];
+      const inputId = scope === "chatbot" ? "chatbotInput" : "commMessageInput";
+      const inp = document.getElementById(inputId);
+      if (!inp || !spec) return;
+
+      const val = inp.value || "";
+      const start = typeof inp.selectionStart === "number" ? inp.selectionStart : val.length;
+      const end = typeof inp.selectionEnd === "number" ? inp.selectionEnd : val.length;
+      const selected = val.slice(start, end);
+      const inner = selected || spec.placeholder;
+      const replacement = `${spec.prefix}${inner}${spec.suffix}`;
+
+      inp.value = val.slice(0, start) + replacement + val.slice(end);
+      inp.focus();
+      const selStart = start + spec.prefix.length;
+      const selEnd = selStart + inner.length;
+      try { inp.setSelectionRange(selStart, selEnd); } catch {}
+    };
+
+    window.copyMarkdownCode = async (btn) => {
+      try {
+        const pre = btn?.closest?.(".md-code-block")?.querySelector("pre code");
+        const text = pre ? pre.textContent : "";
+        if (!text) return;
+        await navigator.clipboard.writeText(text);
+        const old = btn.textContent;
+        btn.textContent = "Disalin!";
+        setTimeout(() => { btn.textContent = old || "Salin"; }, 1400);
+      } catch {
+        showToast("Gagal menyalin kode.", "error");
+      }
+    };
+
+    function buildMdToolbarHTML(scope) {
+      const barId = scope === "chatbot" ? "chatbotMdToolbar" : "commMdToolbar";
+      const isHidden = activeMdToolbar !== scope ? "hidden" : "";
+      return `
+        <div id="${barId}" class="md-toolbar ${isHidden} glass-sub-lite rounded-2xl p-2 space-y-1.5">
+          <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5">
+            <button type="button" onclick="applyMdFormat('${scope}','bold')" title="Tebal (**teks**)" class="btn-glass px-2.5 py-1 rounded-xl text-xs font-extrabold shrink-0">B</button>
+            <button type="button" onclick="applyMdFormat('${scope}','italic')" title="Miring (*teks*)" class="btn-glass px-2.5 py-1 rounded-xl text-xs italic font-bold shrink-0">I</button>
+            <button type="button" onclick="applyMdFormat('${scope}','underscore')" title="Miring (_teks_)" class="btn-glass px-2.5 py-1 rounded-xl text-xs italic font-semibold shrink-0">_I_</button>
+            <button type="button" onclick="applyMdFormat('${scope}','bolditalic')" title="Tebal Miring (***teks***)" class="btn-glass px-2.5 py-1 rounded-xl text-xs font-extrabold italic shrink-0">BI</button>
+            <button type="button" onclick="applyMdFormat('${scope}','strike')" title="Coret (~~teks~~)" class="btn-glass px-2.5 py-1 rounded-xl text-xs line-through font-bold shrink-0">S</button>
+            <button type="button" onclick="applyMdFormat('${scope}','code')" title="Kode (\`kode\`)" class="btn-glass px-2.5 py-1 rounded-xl text-[11px] font-mono font-bold shrink-0">&lt;/&gt;</button>
+            <button type="button" onclick="applyMdFormat('${scope}','codeblock')" title="Blok Kode" class="btn-glass px-2.5 py-1 rounded-xl text-[11px] font-mono font-bold shrink-0">{}</button>
+            <button type="button" onclick="applyMdFormat('${scope}','list')" title="Daftar (- poin)" class="btn-glass px-2.5 py-1 rounded-xl text-xs font-bold shrink-0">• List</button>
+            <button type="button" onclick="applyMdFormat('${scope}','quote')" title="Kutipan (> teks)" class="btn-glass px-2.5 py-1 rounded-xl text-xs font-bold shrink-0">&ldquo; Kutip</button>
+          </div>
+          <p class="text-[10px] text-[#574E47] px-1">
+            Markdown: <code class="px-1 rounded bg-orange-500/10 text-orange-800">*miring*</code> ·
+            <code class="px-1 rounded bg-orange-500/10 text-orange-800">_miring_</code> ·
+            <code class="px-1 rounded bg-orange-500/10 text-orange-800">**tebal**</code> ·
+            <code class="px-1 rounded bg-orange-500/10 text-orange-800">~~coret~~</code> ·
+            <code class="px-1 rounded bg-orange-500/10 text-orange-800">&#96;kode&#96;</code>
+          </p>
+        </div>
+      `;
+    }
+
+    window.triggerChatFileInput = (inputId) => {
+      closeAttachMenus();
+      const el = document.getElementById(inputId);
+      if (el) {
+        el.value = "";
+        el.click();
+      }
+    };
+
+    window.handleChatImageSelect = async (event, scope) => {
+      const file = event?.target?.files?.[0];
+      if (!file) return;
+      if (!file.type.startsWith("image/")) {
+        return showToast("Pilih berkas gambar (JPG, PNG, WebP).", "error");
+      }
+      try {
+        const dataUrl = await compressImage(file, 900, 0.72);
+        const payload = { dataUrl, fileName: file.name || "foto-kelas7a.jpg" };
+        if (scope === "chatbot") pendingChatbotImage = payload;
+        else pendingCommImage = payload;
+        renderPendingChatImagePreview(scope);
+        showToast("Foto siap dikirim!");
+      } catch {
+        showToast("Gagal memproses gambar.", "error");
+      }
+    };
+
+    window.handleChatImagePaste = async (event, scope) => {
+      const items = event?.clipboardData?.items;
+      if (!items) return;
+      for (const item of items) {
+        if (item.type && item.type.startsWith("image/")) {
+          const file = item.getAsFile();
+          if (file) {
+            event.preventDefault();
+            const dataUrl = await compressImage(file, 900, 0.72);
+            const payload = { dataUrl, fileName: "gambar-tempel.jpg" };
+            if (scope === "chatbot") pendingChatbotImage = payload;
+            else pendingCommImage = payload;
+            renderPendingChatImagePreview(scope);
+            showToast("Gambar dari clipboard siap dikirim!");
+            break;
+          }
+        }
+      }
+    };
+
+    window.clearPendingChatImage = (scope) => {
+      if (scope === "chatbot") pendingChatbotImage = null;
+      else pendingCommImage = null;
+      renderPendingChatImagePreview(scope);
+    };
+
+    function renderPendingChatImagePreview(scope) {
+      const wrapId = scope === "chatbot" ? "chatbotImagePreview" : "commImagePreview";
+      const wrap = document.getElementById(wrapId);
+      if (!wrap) return;
+      const pending = scope === "chatbot" ? pendingChatbotImage : pendingCommImage;
+      if (!pending?.dataUrl) {
+        wrap.innerHTML = "";
+        wrap.classList.add("hidden");
+        return;
+      }
+      wrap.classList.remove("hidden");
+      wrap.innerHTML = `
+        <div class="glass-sub-lite rounded-2xl p-2 flex items-center gap-3 gemini-msg-enter">
+          <img src="${pending.dataUrl}" alt="${escHtml(pending.fileName)}" onclick="openMediaViewerFromImg(this)" class="w-14 h-14 object-cover rounded-xl border border-white/80 cursor-pointer shrink-0" />
+          <div class="min-w-0 flex-1">
+            <p class="text-xs font-extrabold text-[#1E1B18] truncate">${escHtml(pending.fileName)}</p>
+            <p class="text-[10px] font-semibold text-orange-700">${scope === "chatbot" ? "Foto siap dikirim ke AI 7A" : "Foto siap dikirim ke grup"}</p>
+          </div>
+          <button type="button" onclick="clearPendingChatImage('${scope}')" aria-label="Hapus foto" class="btn-glass w-7 h-7 rounded-xl text-xs font-bold text-red-700 shrink-0">✕</button>
+        </div>
+      `;
+    }
+
+    function buildAttachPopoverHTML(scope) {
+      const uploadId = scope === "chatbot" ? "chatbotUploadImg" : "commUploadImg";
+      const cameraId = scope === "chatbot" ? "chatbotCameraImg" : "commCameraImg";
+      const popId = scope === "chatbot" ? "chatbotAttachPopover" : "commAttachPopover";
+      return `
+        <input id="${uploadId}" type="file" accept="image/*" class="hidden" onchange="handleChatImageSelect(event, '${scope}')" />
+        <input id="${cameraId}" type="file" accept="image/*" capture="environment" class="hidden" onchange="handleChatImageSelect(event, '${scope}')" />
+        <div id="${popId}" class="attach-popover hidden glass-modal-true rounded-2xl p-1.5 space-y-1">
+          <button type="button" onclick="triggerChatFileInput('${uploadId}')" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-left text-xs font-bold text-[#1E1B18] hover:bg-orange-500/10">
+            <span class="w-7 h-7 rounded-lg bg-orange-500/15 text-orange-700 flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+            </span>
+            <span>
+              <span class="block leading-tight">Upload Foto</span>
+              <span class="block text-[10px] font-medium text-[#574E47]">Pilih dari galeri / file</span>
+            </span>
+          </button>
+          <button type="button" onclick="triggerChatFileInput('${cameraId}')" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-left text-xs font-bold text-[#1E1B18] hover:bg-orange-500/10">
+            <span class="w-7 h-7 rounded-lg bg-orange-500/15 text-orange-700 flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            </span>
+            <span>
+              <span class="block leading-tight">Ambil Gambar</span>
+              <span class="block text-[10px] font-medium text-[#574E47]">Buka kamera langsung</span>
+            </span>
+          </button>
+        </div>
+      `;
+    }
 
     // =========================================================================
     // 7. BUILDER HALAMAN (LAZY DOM RENDER PER HALAMAN)
@@ -1767,16 +2378,6 @@
                       customStyle = `border-top: 4px solid ${color};`;
                     }
 
-                    const members = String(b.person || "")
-                      .split(/[\n,]+/)
-                      .map((n) => n.trim())
-                      .filter(Boolean);
-                    const personHtml = members.length > 1
-                      ? `<div class="flex flex-wrap gap-1.5 mt-1.5">
-                          ${members.map((m) => `<span class="px-2.5 py-0.5 rounded-xl text-[11px] font-bold ${b.style === "gradient" ? "bg-white/25 text-white" : "glass-sub-lite text-[#1E1B18]"}">${escHtml(m)}</span>`).join("")}
-                        </div>`
-                      : `<h4 class="text-sm sm:text-base font-extrabold ${textCls} truncate">${escHtml(members[0] || "-")}</h4>`;
-
                     return `
                       <div class="stagger-target glass-card-lite ${radius} ${spanCls} p-4 flex flex-col justify-between gap-2.5" style="${customStyle}">
                         <div class="flex items-start justify-between gap-2.5">
@@ -1784,7 +2385,7 @@
                             <div class="w-10 h-10 rounded-2xl flex items-center justify-center text-lg shrink-0" style="background: ${b.style === "gradient" ? "rgba(255,255,255,0.22)" : color + "22"};">${escHtml(b.icon || "⭐")}</div>
                             <div class="min-w-0">
                               <span class="text-[10px] font-extrabold uppercase tracking-wider ${b.style === "gradient" ? "text-white/90" : ""}" style="${b.style === "gradient" ? "" : `color:${color}`}">${escHtml(b.role)}</span>
-                              ${personHtml}
+                              <h4 class="text-sm sm:text-base font-extrabold ${textCls} truncate">${escHtml(b.person)}</h4>
                             </div>
                           </div>
                           ${canEdit ? `
@@ -1909,7 +2510,7 @@
       const cards = await Promise.all(visibleList.map(async (c) => {
         let mediaHtml = "";
         if (c.mediaType === "image" && c.mediaData) {
-          mediaHtml = `<img loading="lazy" decoding="async" src="${c.mediaData}" onclick="openMediaViewer('${escHtml(c.title)}', 'image', this.src)" class="lazy-img w-full max-h-52 object-cover rounded-2xl cursor-pointer border border-white/70" />`;
+          mediaHtml = `<img loading="lazy" decoding="async" src="${c.mediaData}" alt="${escHtml(c.title)}" onclick="openMediaViewerFromImg(this)" class="lazy-img w-full max-h-52 object-cover rounded-2xl cursor-pointer border border-white/70" />`;
         } else if (c.mediaType === "video" && c.mediaId) {
           const blob = await getBlobFromIDB(c.mediaId);
           if (blob) {
@@ -2012,7 +2613,16 @@
               </div>
               <div>
                 <label class="block text-xs font-bold text-[#574E47] mb-1">Lampiran Foto / Video (Opsional)</label>
-                <input id="compMediaInput" type="file" accept="image/*,video/*" onchange="previewCompMedia(event)" class="glass-input w-full rounded-xl px-2.5 py-2 text-xs file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:bg-orange-500 file:text-white file:font-bold" />
+                <div class="flex gap-2">
+                  <input id="compMediaInput" type="file" accept="image/*,video/*" onchange="previewCompMedia(event)" class="hidden" />
+                  <input id="compCameraInput" type="file" accept="image/*" capture="environment" onchange="previewCompMedia(event)" class="hidden" />
+                  <button type="button" onclick="triggerChatFileInput('compMediaInput')" class="btn-glass flex-1 py-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5">
+                    <span>📁</span><span>Upload File</span>
+                  </button>
+                  <button type="button" onclick="triggerChatFileInput('compCameraInput')" class="btn-glass flex-1 py-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5">
+                    <span>📷</span><span>Ambil Foto</span>
+                  </button>
+                </div>
                 <div id="compMediaPreview" class="hidden mt-2 rounded-2xl overflow-hidden border border-white/70"></div>
               </div>
               <button type="submit" class="btn-orange w-full py-2.5 rounded-2xl text-xs font-bold">Kirim Pengaduan</button>
@@ -2046,7 +2656,7 @@
         if (m.mediaType === "image" && m.mediaData) {
           mediaHtml = `
             <div class="overflow-hidden rounded-2xl border border-white/70 bg-white/40">
-              <img loading="lazy" decoding="async" src="${m.mediaData}" alt="${escHtml(m.title)}" onclick="openMediaViewer('${escHtml(m.title)}', 'image', this.src)" class="lazy-img w-full h-44 object-cover cursor-pointer" />
+              <img loading="lazy" decoding="async" src="${m.mediaData}" alt="${escHtml(m.title)}" onclick="openMediaViewerFromImg(this)" class="lazy-img w-full h-44 object-cover cursor-pointer" />
             </div>
           `;
         } else if (m.mediaType === "video" && m.mediaId) {
@@ -2140,10 +2750,10 @@
       `;
     }
 
-    // --- 7.9 CHATBOT AI 7A (PRIVAT, TERPISAH DARI KOMUNITAS) ---
+    // --- 7.9 CHATBOT AI 7A (PRIVAT, TERPISAH DARI KOMUNITAS + TAMBAH FOTO + MARKDOWN + ANIMASI ALA GEMINI) ---
     function buildChatbotHTML() {
       const aiStatus = getActiveAIStatusBadge();
-      const isStreaming = Boolean(chatbotAbortController);
+      const isStreaming = Boolean(chatbotAbortController || chatbotActiveTypewriter);
 
       return `
         <div class="space-y-4">
@@ -2156,29 +2766,40 @@
                 </span>
               </div>
               <h2 class="text-lg sm:text-xl font-extrabold text-[#1E1B18]">Chatbot AI 7A</h2>
-              <p class="text-xs text-[#574E47]">Tanya jadwal, piket, atau bantuan PR secara pribadi. Dilengkapi jeda ${AI_COOLDOWN_MS / 1000} detik (maks ${AI_MAX_PER_MINUTE}/menit) agar aman dari rate limit.</p>
+              <p class="text-xs text-[#574E47]">Tanya jadwal, piket, kirim foto via <b>+</b>, atau format teks Markdown via <b>Aa</b>. Jeda ${AI_COOLDOWN_MS / 1000} dtk (maks ${AI_MAX_PER_MINUTE}/mnt).</p>
             </div>
             <button onclick="resetChatbotHistory()" class="btn-glass px-3.5 py-2 rounded-2xl text-xs font-bold text-red-700 self-start sm:self-auto shrink-0">Reset Chat</button>
           </div>
 
-          <div class="stagger-target glass-card-lite rounded-3xl p-3.5 sm:p-4 flex flex-col gap-3">
-            <div id="chatbotFeed" class="h-[390px] sm:h-[440px] overflow-y-auto space-y-2.5 pr-1 py-1">
+          <div class="stagger-target glass-card-lite-open rounded-3xl p-3.5 sm:p-4 flex flex-col gap-3">
+            <div id="chatbotFeed" class="h-[390px] sm:h-[440px] overflow-y-auto space-y-3 pr-1 py-1">
               ${buildChatbotMessagesHTML()}
             </div>
 
             <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5">
-              <span class="text-[11px] font-extrabold text-orange-700 shrink-0 pr-1">Cepat:</span>
+              <button type="button" id="chatbotMdBtn" onclick="toggleMdToolbar('chatbot')" title="Buka toolbar Markdown" class="${activeMdToolbar === "chatbot" ? "btn-orange" : "btn-glass"} px-2.5 py-1 rounded-full text-[11px] font-extrabold shrink-0">Aa</button>
+              <span class="text-[11px] font-extrabold text-orange-700 shrink-0 pr-0.5">Cepat:</span>
               <button type="button" onclick="useQuickChatbotPrompt('Besok ada pelajaran apa aja dan buku apa yang harus dibawa?')" class="btn-glass px-3 py-1 rounded-full text-[11px] font-bold shrink-0">Jadwal Besok</button>
               <button type="button" onclick="useQuickChatbotPrompt('Siapa saja regu piket hari ini dan apa tugasnya?')" class="btn-glass px-3 py-1 rounded-full text-[11px] font-bold shrink-0">Piket Hari Ini</button>
               <button type="button" onclick="useQuickChatbotPrompt('Jelaskan rumus luas segitiga dan contoh soal mudah untuk kelas 7!')" class="btn-glass px-3 py-1 rounded-full text-[11px] font-bold shrink-0">Bantu PR Matematika</button>
               <button type="button" onclick="useQuickChatbotPrompt('Bikinkan ringkasan singkat cara belajar efektif untuk ulangan!')" class="btn-glass px-3 py-1 rounded-full text-[11px] font-bold shrink-0">Tips Belajar</button>
             </div>
 
-            <form onsubmit="sendChatbotMessage(event)" class="glass-sub-lite rounded-2xl p-2 flex items-center gap-2">
-              <label class="btn-glass px-3 py-2 rounded-xl text-sm cursor-pointer" title="Lampirkan foto">📷<input id="chatbotImageInput" type="file" accept="image/*" class="hidden" onchange="onChatbotImagePick(event)" /></label>
-              <span id="chatbotImagePreview" class="hidden items-center gap-1 text-[11px] font-bold"></span>
-              <input id="chatbotInput" type="text" autocomplete="off" placeholder="Tanyakan apa saja ke AI 7A..." class="glass-input flex-1 rounded-xl px-3.5 py-2 text-sm" />
-              <button type="button" id="chatbotAbortBtn" onclick="abortChatbotRequest()" class="${isStreaming ? "" : "hidden"} btn-glass px-3 py-2 rounded-xl text-xs font-extrabold text-red-700 border-red-300 shrink-0">Batal</button>
+            <!-- Toolbar Markdown (muncul saat klik Aa) -->
+            ${buildMdToolbarHTML("chatbot")}
+
+            <!-- Pratinjau Foto Sebelum Dikirim -->
+            <div id="chatbotImagePreview" class="hidden"></div>
+
+            <form onsubmit="sendChatbotMessage(event)" class="relative glass-sub-lite rounded-2xl p-2 flex items-center gap-2">
+              <div class="relative shrink-0">
+                <button type="button" onclick="toggleAttachMenu('chatbot', event)" aria-label="Tambah foto" title="Upload atau ambil foto" class="btn-glass w-10 h-10 rounded-xl flex items-center justify-center text-orange-700">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+                </button>
+                ${buildAttachPopoverHTML("chatbot")}
+              </div>
+              <input id="chatbotInput" type="text" autocomplete="off" onpaste="handleChatImagePaste(event, 'chatbot')" placeholder="Tanya apa saja, *miring*, **tebal**, atau foto..." class="glass-input flex-1 min-w-0 rounded-xl px-3.5 py-2 text-sm" />
+              <button type="button" id="chatbotAbortBtn" onclick="abortChatbotRequest()" class="${isStreaming ? "" : "hidden"} btn-glass px-3 py-2 rounded-xl text-xs font-extrabold text-red-700 border-red-300 shrink-0">Stop</button>
               <button type="submit" id="chatbotSendBtn" class="btn-orange px-4 py-2 rounded-xl text-xs sm:text-sm font-bold shrink-0">Kirim</button>
             </form>
           </div>
@@ -2189,40 +2810,38 @@
     function buildChatbotMessagesHTML() {
       let html = chatbotMessages.map((m) => {
         const isAI = m.role === "assistant";
+        const isCurrentlyStreaming = isAI && m.isStreaming;
         const alignCls = isAI ? "items-start" : "items-end";
         const bubbleCls = isAI
           ? "chat-bubble-ai rounded-3xl rounded-tl-md"
           : "chat-bubble-me rounded-3xl rounded-tr-md";
+        const imgHtml = m.imageData
+          ? `<img loading="lazy" decoding="async" src="${m.imageData}" alt="${escHtml(m.imageName || "Foto lampiran")}" onclick="openMediaViewerFromImg(this)" class="lazy-img w-full max-w-[230px] max-h-52 object-cover rounded-2xl ${m.text ? "mb-2" : ""} cursor-pointer border border-white/70" />`
+          : "";
+        const cursorHtml = isCurrentlyStreaming ? '<span class="gemini-typing-cursor" aria-hidden="true"></span>' : "";
         return `
           <div class="flex flex-col ${alignCls} gap-1">
             <div class="flex items-center gap-1.5 px-1 ${isAI ? "" : "flex-row-reverse"}">
-              ${isAI ? `<span class="w-4 h-4 rounded-full btn-orange flex items-center justify-center text-[9px]">✨</span>` : ""}
+              ${isAI ? getGeminiSparkleSvg("w-3.5 h-3.5", isCurrentlyStreaming) : ""}
               <span class="text-[11px] font-extrabold ${isAI ? "text-orange-700" : "text-[#1E1B18]"}">${isAI ? "AI 7A" : "Kamu"}</span>
               <span class="text-[10px] text-[#574E47]">${escHtml(m.createdAt || "")}</span>
             </div>
-            <div id="bot-bubble-${escHtml(m.id)}" class="${bubbleCls} max-w-[88%] sm:max-w-[76%] px-3.5 py-2 text-xs sm:text-sm leading-relaxed break-words">
-              ${formatRichChatText(m.text)}
+            <div id="bot-bubble-${escHtml(m.id)}" class="${bubbleCls} max-w-[88%] sm:max-w-[76%] px-3.5 py-2.5 text-xs sm:text-sm leading-relaxed break-words">
+              ${imgHtml}
+              <div class="msg-text-body md-body ${m.text || isCurrentlyStreaming ? "" : "hidden"}">${formatRichChatText(m.text, cursorHtml)}</div>
             </div>
           </div>
         `;
       }).join("");
 
       if (chatbotIsTyping) {
-        html += `
-          <div class="flex flex-col items-start gap-1">
-            <span class="text-[11px] font-extrabold text-orange-700 px-1">✨ AI 7A sedang mengetik...</span>
-            <div class="chat-bubble-ai rounded-3xl rounded-tl-md px-4 py-2.5 flex items-center gap-1.5">
-              <span class="ai-typing-dot"></span>
-              <span class="ai-typing-dot"></span>
-              <span class="ai-typing-dot"></span>
-            </div>
-          </div>
-        `;
+        const phrases = chatbotThinkingHasImage ? THINKING_PHRASES_IMAGE : THINKING_PHRASES;
+        html += buildGeminiThinkingHTML(phrases[chatbotThinkingIdx % phrases.length], "bot");
       }
       return html;
     }
 
-    // --- 7.10 KOMUNITAS 7A (GRUP CHAT KELAS) ---
+    // --- 7.10 KOMUNITAS 7A (GRUP CHAT KELAS + TAMBAH FOTO + MARKDOWN + ANIMASI ALA GEMINI) ---
     function getActiveAIStatusBadge() {
       const cfg = appState.aiPublicConfig || DEFAULT_STATE.aiPublicConfig;
       const preset = AI_PROVIDER_PRESETS[cfg.provider] || AI_PROVIDER_PRESETS.custom;
@@ -2243,7 +2862,7 @@
       const channels = ["Umum", "Tanya-Tugas", "Santai"];
       const msgs = (appState.communityMessages || []).filter((m) => m.channel === selectedCommChannel);
       const aiStatus = getActiveAIStatusBadge();
-      const isStreaming = Boolean(activeAiAbortController);
+      const isStreaming = Boolean(activeAiAbortController || commActiveTypewriter);
 
       return `
         <div class="space-y-4">
@@ -2256,7 +2875,7 @@
                 </span>
               </div>
               <h2 class="text-lg sm:text-xl font-extrabold text-[#1E1B18]">Komunitas Kelas 7A</h2>
-              <p class="text-xs text-[#574E47]">Diskusi bareng teman atau ketik <b>@AI</b> / aktifkan <b>Tanya AI</b> untuk tanya jadwal besok, piket, &amp; PR.</p>
+              <p class="text-xs text-[#574E47]">Diskusi bareng, kirim foto via <b>+</b>, format Markdown via <b>Aa</b>, atau ketik <b>@AI</b> untuk bertanya.</p>
             </div>
             <div class="flex flex-wrap items-center gap-1.5 shrink-0">
               ${channels.map((ch) => `
@@ -2266,7 +2885,7 @@
             </div>
           </div>
 
-          <div class="stagger-target glass-card-lite rounded-3xl p-3.5 sm:p-4 flex flex-col gap-3">
+          <div class="stagger-target glass-card-lite-open rounded-3xl p-3.5 sm:p-4 flex flex-col gap-3">
             <div class="glass-sub-lite rounded-2xl p-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div class="flex items-center gap-2 flex-1 min-w-0">
                 <span class="text-xs font-extrabold text-orange-700 shrink-0">Nama:</span>
@@ -2279,26 +2898,41 @@
               <span id="commMsgCountPill" class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-white/70 text-[#574E47] self-start sm:self-auto">${msgs.length} pesan di #${escHtml(selectedCommChannel)}</span>
             </div>
 
-            <div id="communityChatFeed" class="h-[380px] sm:h-[430px] overflow-y-auto space-y-2.5 pr-1 py-1">
+            <div id="communityChatFeed" class="h-[380px] sm:h-[430px] overflow-y-auto space-y-3 pr-1 py-1">
               ${buildCommunityMessagesHTML(msgs, senderVal, canModerate)}
             </div>
 
             <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5">
-              <span class="text-[11px] font-extrabold text-orange-700 shrink-0 pr-1">Tanya AI:</span>
+              <button type="button" id="commMdBtn" onclick="toggleMdToolbar('komunitas')" title="Buka toolbar Markdown" class="${activeMdToolbar === "komunitas" ? "btn-orange" : "btn-glass"} px-2.5 py-1 rounded-full text-[11px] font-extrabold shrink-0">Aa</button>
+              <span class="text-[11px] font-extrabold text-orange-700 shrink-0 pr-0.5">Tanya AI:</span>
               <button type="button" onclick="useQuickAIPrompt('@AI Besok ada pelajaran apa aja dan bawa buku apa?')" class="btn-glass px-3 py-1 rounded-full text-[11px] font-bold shrink-0">Jadwal Besok</button>
               <button type="button" onclick="useQuickAIPrompt('@AI Siapa saja regu piket hari ini?')" class="btn-glass px-3 py-1 rounded-full text-[11px] font-bold shrink-0">Piket Hari Ini</button>
               <button type="button" onclick="useQuickAIPrompt('@AI Jelasin cara cepat menghitung KPK dan FPB buat anak kelas 7!')" class="btn-glass px-3 py-1 rounded-full text-[11px] font-bold shrink-0">Bantu PR</button>
               <button type="button" onclick="useQuickAIPrompt('@AI Bikin pantun semangat lucu buat Kelas 7A dong!')" class="btn-glass px-3 py-1 rounded-full text-[11px] font-bold shrink-0">Pantun 7A</button>
             </div>
 
-            <form onsubmit="sendCommunityMessage(event)" class="glass-sub-lite rounded-2xl p-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-              <button type="button" id="commAskAiToggle" onclick="toggleAskAiMode()" class="${commAskAiActive ? "btn-orange" : "btn-glass"} px-3 py-2 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 shrink-0">
-                <span>✨</span>
-                <span id="commAskAiLabel">${commAskAiActive ? "Tanya AI: ON" : "Tanya AI: Off"}</span>
-              </button>
-              <input id="commMessageInput" type="text" autocomplete="off" placeholder="Tulis pesan... (pakai @AI untuk panggil AI 7A)" class="glass-input flex-1 rounded-xl px-3.5 py-2 text-sm" />
+            <!-- Toolbar Markdown (muncul saat klik Aa) -->
+            ${buildMdToolbarHTML("komunitas")}
+
+            <!-- Pratinjau Foto Sebelum Dikirim -->
+            <div id="commImagePreview" class="hidden"></div>
+
+            <form onsubmit="sendCommunityMessage(event)" class="relative glass-sub-lite rounded-2xl p-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+              <div class="flex items-center gap-2 shrink-0">
+                <div class="relative shrink-0">
+                  <button type="button" onclick="toggleAttachMenu('komunitas', event)" aria-label="Tambah foto" title="Upload atau ambil foto" class="btn-glass w-10 h-10 rounded-xl flex items-center justify-center text-orange-700">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+                  </button>
+                  ${buildAttachPopoverHTML("komunitas")}
+                </div>
+                <button type="button" id="commAskAiToggle" onclick="toggleAskAiMode()" class="${commAskAiActive ? "btn-orange" : "btn-glass"} flex-1 sm:flex-none px-3 py-2 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 shrink-0 h-10">
+                  <span>✨</span>
+                  <span id="commAskAiLabel">${commAskAiActive ? "Tanya AI: ON" : "Tanya AI: Off"}</span>
+                </button>
+              </div>
+              <input id="commMessageInput" type="text" autocomplete="off" onpaste="handleChatImagePaste(event, 'komunitas')" placeholder="Tulis pesan... (*miring*, **tebal**, @AI, atau foto)" class="glass-input flex-1 min-w-0 rounded-xl px-3.5 py-2 text-sm" />
               <div class="flex items-center gap-1.5 shrink-0">
-                <button type="button" id="commAbortAiBtn" onclick="abortActiveAIRequest()" class="${isStreaming ? "" : "hidden"} btn-glass px-3 py-2 rounded-xl text-xs font-extrabold text-red-700 border-red-300">Batal</button>
+                <button type="button" id="commAbortAiBtn" onclick="abortActiveAIRequest()" class="${isStreaming ? "" : "hidden"} btn-glass px-3 py-2 rounded-xl text-xs font-extrabold text-red-700 border-red-300">Stop</button>
                 <button type="submit" id="commSendBtn" class="btn-orange flex-1 sm:flex-none px-4 py-2 rounded-xl text-xs sm:text-sm font-bold">Kirim</button>
               </div>
             </form>
@@ -2307,13 +2941,277 @@
       `;
     }
 
-    function formatRichChatText(rawText) {
-      let safe = escHtml(rawText || "");
-      safe = safe.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
-      safe = safe.replace(/`([^`]+)`/g, '<code class="px-1.5 py-0.5 rounded bg-orange-500/15 text-orange-900 font-mono text-[11px]">$1</code>');
-      safe = safe.replace(/(^|\s)(@AI\b)/gi, '$1<span class="px-1.5 py-0.5 rounded-md bg-orange-500/20 text-orange-800 font-extrabold">$2</span>');
-      safe = safe.replace(/\n/g, "<br>");
+    // =========================================================================
+    // 7.11 PARSER MARKDOWN AMAN & RINGAN (XSS-SAFE + STREAMING-FRIENDLY)
+    // =========================================================================
+    function renderCodeBlockHTML(langRaw, codeRaw) {
+      const lang = String(langRaw || "kode").trim().slice(0, 20) || "kode";
+      return `<div class="md-code-block"><div class="md-code-head"><span>${escHtml(lang)}</span><button type="button" class="md-copy-btn" onclick="copyMarkdownCode(this)">Salin</button></div><pre><code>${escHtml(codeRaw)}</code></pre></div>`;
+    }
+
+    function extractFencedCodeBlocks(raw) {
+      const blocks = [];
+      const outLines = [];
+      const lines = raw.split("\n");
+      let inCode = false;
+      let codeLang = "kode";
+      let codeLines = [];
+
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i];
+        const fenceOpen = line.match(/^\s*```([a-zA-Z0-9_+#.-]*)\s*$/);
+        if (!inCode && fenceOpen) {
+          inCode = true;
+          codeLang = fenceOpen[1] || "kode";
+          codeLines = [];
+          continue;
+        }
+        if (inCode && /^\s*```\s*$/.test(line)) {
+          const idx = blocks.length;
+          blocks.push(renderCodeBlockHTML(codeLang, codeLines.join("\n")));
+          outLines.push(`\uE000BLK${idx}\uE001`);
+          inCode = false;
+          codeLang = "kode";
+          codeLines = [];
+          continue;
+        }
+        if (inCode) {
+          codeLines.push(line);
+        } else {
+          outLines.push(line);
+        }
+      }
+
+      // Auto-tutup blok kode sementara bila masih streaming
+      if (inCode) {
+        const idx = blocks.length;
+        blocks.push(renderCodeBlockHTML(codeLang, codeLines.join("\n")));
+        outLines.push(`\uE000BLK${idx}\uE001`);
+      }
+
+      return { text: outLines.join("\n"), blocks };
+    }
+
+    function applyMdEmphasis(escapedText) {
+      let s = escapedText;
+      // Tebal + miring (***teks*** / ___teks___)
+      s = s.replace(/\*\*\*([^\s*\n](?:[^*\n]*?[^\s*\n])?)\*\*\*/g, "<strong><em>$1</em></strong>");
+      s = s.replace(/(^|[^\w])___([^\s_\n](?:[^_\n]*?[^\s_\n])?)___(?=$|[^\w])/g, "$1<strong><em>$2</em></strong>");
+      // Tebal (**teks** / __teks__)
+      s = s.replace(/\*\*([^\s*\n](?:[^*\n]*?[^\s*\n])?)\*\*/g, "<strong>$1</strong>");
+      s = s.replace(/(^|[^\w])__([^\s_\n](?:[^_\n]*?[^\s_\n])?)__(?=$|[^\w])/g, "$1<strong>$2</strong>");
+      // Coret (~~teks~~)
+      s = s.replace(/~~([^\s~\n](?:[^~\n]*?[^\s~\n])?)~~/g, "<del>$1</del>");
+      // Miring (*teks* / _teks_) — hindari bentrok angka perkalian 2 * 3 atau snake_case_nama
+      s = s.replace(/(^|[^*\w\\])\*([^\s*\n](?:[^*\n]*?[^\s*\n])?)\*(?![*\w])/g, "$1<em>$2</em>");
+      s = s.replace(/(^|[^\w])_([^\s_\n](?:[^_\n]*?[^\s_\n])?)_(?=$|[^\w])/g, "$1<em>$2</em>");
+      return s;
+    }
+
+    function formatInlineMarkdown(rawLine) {
+      const inlines = [];
+      const addInline = (html) => {
+        const idx = inlines.length;
+        inlines.push(html);
+        return `\uE000INL${idx}\uE001`;
+      };
+
+      let work = String(rawLine || "");
+
+      // 1. Ekstrak inline code (`kode` atau ``kode``) agar simbol di dalamnya tidak diproses
+      work = work.replace(/(`+)([^`\n]+?)\1/g, (_, _ticks, code) =>
+        addInline(`<code class="md-inline-code">${escHtml(code)}</code>`)
+      );
+
+      // 2. Ekstrak tautan Markdown [label](https://...)
+      work = work.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, (_, label, url) => {
+        const safeLabel = applyMdEmphasis(escHtml(label));
+        return addInline(`<a class="md-link" href="${escHtml(url)}" target="_blank" rel="noopener noreferrer">${safeLabel}</a>`);
+      });
+
+      // 3. Ekstrak URL polos (https://...) agar underscore di URL tidak miring
+      work = work.replace(/(^|[\s(])(https?:\/\/[^\s<>()]+)/g, (_, lead, rawUrl) => {
+        let url = rawUrl;
+        let tail = "";
+        const punct = url.match(/[.,!?;:]+$/);
+        if (punct) {
+          tail = punct[0];
+          url = url.slice(0, -tail.length);
+        }
+        return `${lead}${addInline(`<a class="md-link" href="${escHtml(url)}" target="_blank" rel="noopener noreferrer">${escHtml(url)}</a>`)}${tail}`;
+      });
+
+      // 4. Escape HTML teks tersisa & terapkan emphasis + mention @AI
+      let safe = escHtml(work);
+      safe = applyMdEmphasis(safe);
+      safe = safe.replace(/(^|\s)(@AI\b)/gi, '$1<span class="md-mention-ai">$2</span>');
+
+      // 5. Kembalikan placeholder inline
+      safe = safe.replace(/\uE000INL(\d+)\uE001/g, (_, idx) => inlines[Number(idx)] ?? "");
       return safe;
+    }
+
+    function parseMdTableRow(line) {
+      return line
+        .replace(/^\s*\|/, "")
+        .replace(/\|\s*$/, "")
+        .split("|")
+        .map((cell) => cell.trim());
+    }
+
+    function formatRichChatText(rawText, cursorHtml = "") {
+      const cleaned = String(rawText ?? "")
+        .replace(/\r\n?/g, "\n")
+        .replace(/[\uE000\uE001]/g, "")
+        // Bersihkan notasi LaTeX dari jawaban AI (\times, \frac, \(...\), dll)
+        .replace(/\\\[|\\\]|\\\(|\\\)/g, "")
+        .replace(/\$\$([^$]+)\$\$/g, "$1")
+        .replace(/\$([^$\n]+)\$/g, "$1")
+        .replace(/\\frac\s*\{([^{}]+)\}\s*\{([^{}]+)\}/g, "($1/$2)")
+        .replace(/\\sqrt\s*\{([^{}]+)\}/g, "√($1)")
+        .replace(/\\times/g, "×")
+        .replace(/\\cdot/g, "·")
+        .replace(/\\div/g, "÷")
+        .replace(/\\pm/g, "±")
+        .replace(/\\leq/g, "≤")
+        .replace(/\\geq/g, "≥")
+        .replace(/\\neq/g, "≠")
+        .replace(/\\approx/g, "≈")
+        .replace(/\\pi/g, "π")
+        .replace(/\\infty/g, "∞")
+        .replace(/\\alpha/g, "α").replace(/\\beta/g, "β").replace(/\\theta/g, "θ")
+        .replace(/\^\{([^{}]+)\}/g, "^$1")
+        .replace(/_\{([^{}]+)\}/g, "_$1")
+        .replace(/\\text\s*\{([^{}]+)\}/g, "$1")
+        .replace(/\\(left|right|big|Big|displaystyle)\b/g, "");
+
+      if (!cleaned) return cursorHtml || "";
+
+      const { text, blocks } = extractFencedCodeBlocks(cleaned);
+      const lines = text.split("\n");
+      const htmlParts = [];
+
+      let i = 0;
+      while (i < lines.length) {
+        const line = lines[i];
+
+        // Placeholder blok kode
+        const blkMatch = line.match(/^\uE000BLK(\d+)\uE001$/);
+        if (blkMatch) {
+          htmlParts.push(blocks[Number(blkMatch[1])] || "");
+          i++;
+          continue;
+        }
+
+        // Baris kosong
+        if (!line.trim()) {
+          i++;
+          continue;
+        }
+
+        // Garis pemisah horizontal (--- / ***)
+        if (/^\s*([-*_])\1{2,}\s*$/.test(line)) {
+          htmlParts.push('<hr class="md-hr" />');
+          i++;
+          continue;
+        }
+
+        // Judul (#, ##, ###, ####)
+        const headMatch = line.match(/^(#{1,4})\s+(.+)$/);
+        if (headMatch) {
+          const level = headMatch[1].length;
+          const cls = level === 1 ? "md-h1" : (level === 2 ? "md-h2" : "md-h3");
+          htmlParts.push(`<h4 class="${cls}">${formatInlineMarkdown(headMatch[2])}</h4>`);
+          i++;
+          continue;
+        }
+
+        // Tabel Markdown (header | col + baris pemisah | --- | --- |)
+        if (
+          line.includes("|") &&
+          i + 1 < lines.length &&
+          /^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)+\|?\s*$/.test(lines[i + 1])
+        ) {
+          const headers = parseMdTableRow(line);
+          i += 2;
+          const bodyRows = [];
+          while (i < lines.length && lines[i].trim() && lines[i].includes("|") && !/^\uE000BLK\d+\uE001$/.test(lines[i])) {
+            bodyRows.push(parseMdTableRow(lines[i]));
+            i++;
+          }
+          const thead = `<thead><tr>${headers.map((h) => `<th>${formatInlineMarkdown(h)}</th>`).join("")}</tr></thead>`;
+          const tbody = bodyRows.length
+            ? `<tbody>${bodyRows.map((row) => `<tr>${headers.map((_, ci) => `<td>${formatInlineMarkdown(row[ci] ?? "")}</td>`).join("")}</tr>`).join("")}</tbody>`
+            : "";
+          htmlParts.push(`<div class="md-table-wrap"><table class="md-table">${thead}${tbody}</table></div>`);
+          continue;
+        }
+
+        // Kutipan (> teks)
+        if (/^\s*>\s?(.*)$/.test(line)) {
+          const quoteLines = [];
+          while (i < lines.length && /^\s*>\s?(.*)$/.test(lines[i])) {
+            quoteLines.push(lines[i].replace(/^\s*>\s?/, ""));
+            i++;
+          }
+          htmlParts.push(`<blockquote class="md-quote">${quoteLines.map(formatInlineMarkdown).join("<br>")}</blockquote>`);
+          continue;
+        }
+
+        // Daftar tidak berurutan (- / * / •)
+        if (/^\s*[-*•]\s+(.+)$/.test(line)) {
+          const items = [];
+          while (i < lines.length && /^\s*[-*•]\s+(.+)$/.test(lines[i])) {
+            items.push(lines[i].replace(/^\s*[-*•]\s+/, ""));
+            i++;
+          }
+          htmlParts.push(`<ul class="md-list">${items.map((it) => `<li>${formatInlineMarkdown(it)}</li>`).join("")}</ul>`);
+          continue;
+        }
+
+        // Daftar berurutan (1. / 1))
+        if (/^\s*\d+[.)]\s+(.+)$/.test(line)) {
+          const items = [];
+          while (i < lines.length && /^\s*\d+[.)]\s+(.+)$/.test(lines[i])) {
+            items.push(lines[i].replace(/^\s*\d+[.)]\s+/, ""));
+            i++;
+          }
+          htmlParts.push(`<ol class="md-list">${items.map((it) => `<li>${formatInlineMarkdown(it)}</li>`).join("")}</ol>`);
+          continue;
+        }
+
+        // Paragraf biasa (gabungkan baris berurutan dengan <br>)
+        const paraLines = [];
+        while (
+          i < lines.length &&
+          lines[i].trim() &&
+          !/^\uE000BLK\d+\uE001$/.test(lines[i]) &&
+          !/^\s*([-*_])\1{2,}\s*$/.test(lines[i]) &&
+          !/^(#{1,4})\s+/.test(lines[i]) &&
+          !/^\s*>\s?/.test(lines[i]) &&
+          !/^\s*[-*•]\s+/.test(lines[i]) &&
+          !/^\s*\d+[.)]\s+/.test(lines[i]) &&
+          !(lines[i].includes("|") && i + 1 < lines.length && /^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)+\|?\s*$/.test(lines[i + 1]))
+        ) {
+          paraLines.push(lines[i]);
+          i++;
+        }
+        if (paraLines.length) {
+          htmlParts.push(`<p>${paraLines.map(formatInlineMarkdown).join("<br>")}</p>`);
+        }
+      }
+
+      let result = htmlParts.join("");
+      if (cursorHtml) {
+        if (/(<\/(p|h[1-4]|blockquote)>)\s*$/i.test(result)) {
+          result = result.replace(/(<\/(p|h[1-4]|blockquote)>)\s*$/i, `${cursorHtml}$1`);
+        } else if (/(<\/li><\/[uo]l>)\s*$/i.test(result)) {
+          result = result.replace(/(<\/li>)(<\/[uo]l>)\s*$/i, `${cursorHtml}$1$2`);
+        } else {
+          result += cursorHtml;
+        }
+      }
+      return result;
     }
 
     function buildCommunityMessagesHTML(msgs, myNameRaw, canModerate) {
@@ -2323,27 +3221,33 @@
         html = `<div class="h-full flex flex-col items-center justify-center text-center px-4 py-8 space-y-2">
           <div class="w-11 h-11 rounded-2xl btn-orange flex items-center justify-center text-lg">💬</div>
           <p class="text-sm font-extrabold text-[#1E1B18]">Belum ada obrolan di #${escHtml(selectedCommChannel)}</p>
-          <p class="text-xs text-[#574E47] max-w-xs">Mulai obrolan atau ketik <b>@AI</b> untuk bertanya pada asisten pintar Kelas 7A.</p>
+          <p class="text-xs text-[#574E47] max-w-xs">Mulai obrolan, kirim foto, atau ketik <b>@AI</b> untuk bertanya pada asisten pintar Kelas 7A.</p>
         </div>`;
       } else {
         html = msgs.map((m) => {
           const isMe = !m.isAI && m.sender.toLowerCase() === myName;
+          const isCurrentlyStreaming = m.isAI && m.isStreaming;
           const alignCls = isMe ? "items-end" : "items-start";
           const bubbleCls = m.isAI
             ? "chat-bubble-ai rounded-3xl rounded-tl-md"
             : (isMe ? "chat-bubble-me rounded-3xl rounded-tr-md" : "chat-bubble-other rounded-3xl rounded-tl-md");
           const timeShort = String(m.createdAt || "").slice(11, 16) || m.createdAt;
+          const imgHtml = m.imageData
+            ? `<img loading="lazy" decoding="async" src="${m.imageData}" alt="${escHtml(m.imageName || "Foto grup")}" onclick="openMediaViewerFromImg(this)" class="lazy-img w-full max-w-[230px] max-h-52 object-cover rounded-2xl ${m.text ? "mb-2" : ""} cursor-pointer border border-white/70" />`
+            : "";
+          const cursorHtml = isCurrentlyStreaming ? '<span class="gemini-typing-cursor" aria-hidden="true"></span>' : "";
           return `
             <div class="flex flex-col ${alignCls} gap-1">
               <div class="flex items-center gap-1.5 px-1 ${isMe ? "flex-row-reverse" : ""}">
-                ${m.isAI ? `<span class="w-4 h-4 rounded-full btn-orange flex items-center justify-center text-[9px]">✨</span>` : ""}
+                ${m.isAI ? getGeminiSparkleSvg("w-3.5 h-3.5", isCurrentlyStreaming) : ""}
                 <span class="text-[11px] font-extrabold ${m.isAI ? "text-orange-700" : "text-[#1E1B18]"}">${escHtml(m.sender)}</span>
                 <span class="px-1.5 py-0.5 rounded-full text-[9px] font-bold ${m.isAI ? "bg-orange-500/15 text-orange-800" : "bg-white/70 text-[#574E47]"}">${escHtml(m.role || "Siswa")}</span>
                 <span class="text-[10px] text-[#574E47]">${escHtml(timeShort)}</span>
                 ${canModerate ? `<button onclick="deleteCommunityMessage('${escHtml(m.id)}')" class="text-[10px] font-bold text-red-700 hover:underline">Hapus</button>` : ""}
               </div>
-              <div id="bubble-${escHtml(m.id)}" class="${bubbleCls} max-w-[86%] sm:max-w-[74%] px-3.5 py-2 text-xs sm:text-sm leading-relaxed break-words">
-                ${formatRichChatText(m.text)}
+              <div id="bubble-${escHtml(m.id)}" class="${bubbleCls} max-w-[86%] sm:max-w-[74%] px-3.5 py-2.5 text-xs sm:text-sm leading-relaxed break-words">
+                ${imgHtml}
+                <div class="msg-text-body md-body ${m.text || isCurrentlyStreaming ? "" : "hidden"}">${formatRichChatText(m.text, cursorHtml)}</div>
               </div>
             </div>
           `;
@@ -2351,16 +3255,8 @@
       }
 
       if (aiTypingChannel === selectedCommChannel) {
-        html += `
-          <div class="flex flex-col items-start gap-1">
-            <span class="text-[11px] font-extrabold text-orange-700 px-1">✨ AI 7A sedang menyiapkan jawaban...</span>
-            <div class="chat-bubble-ai rounded-3xl rounded-tl-md px-4 py-2.5 flex items-center gap-1.5">
-              <span class="ai-typing-dot"></span>
-              <span class="ai-typing-dot"></span>
-              <span class="ai-typing-dot"></span>
-            </div>
-          </div>
-        `;
+        const phrases = commThinkingHasImage ? THINKING_PHRASES_IMAGE : THINKING_PHRASES;
+        html += buildGeminiThinkingHTML(phrases[commThinkingIdx % phrases.length], "comm");
       }
       return html;
     }
@@ -2850,9 +3746,7 @@
         }
 
         const res = await fetch(modelsUrl, { method: "GET", headers });
-        if (!res.ok) {
-          throw new Error(mapAIHttpError(res.status));
-        }
+        if (!res.ok) throw new Error(mapAIHttpError(res.status, false));
         const json = await res.json();
         const rawList = Array.isArray(json?.data) ? json.data : (Array.isArray(json?.models) ? json.models : []);
         const ids = rawList.map((item) => item?.id || item?.name).filter(Boolean).slice(0, 120);
@@ -2902,7 +3796,7 @@
       saveLocalAISecret(aiLocalSecret);
       saveState();
 
-      if (currentView === "komunitas") renderCurrentViewInstant();
+      if (currentView === "komunitas" || currentView === "chatbot") renderCurrentViewInstant();
       showToast("Pengaturan Provider AI berhasil disimpan.");
     };
 
@@ -2912,7 +3806,7 @@
       saveLocalAISecret(aiLocalSecret);
       const inp = document.getElementById("aiApiKeyInput");
       if (inp) inp.value = "";
-      if (currentView === "komunitas") renderCurrentViewInstant();
+      if (currentView === "komunitas" || currentView === "chatbot") renderCurrentViewInstant();
       showToast("API Key lokal dihapus dari perangkat ini.");
     };
 
@@ -3208,8 +4102,8 @@
                 <input id="orgRoleInput" type="text" value="${escHtml(existing?.role || "")}" placeholder="Ketua Kelas" class="glass-input w-full rounded-xl px-3 py-2 text-sm" />
               </div>
               <div>
-                <label class="block text-xs font-bold text-[#574E47] mb-1">Pemegang Jabatan <span class="font-normal text-[10px]">(pisahkan koma jika &gt; 1)</span></label>
-                <textarea id="orgPersonInput" rows="2" placeholder="Contoh: Bima, Fajar, Keisha" class="glass-input w-full rounded-xl px-3 py-2 text-sm">${escHtml(existing?.person || "")}</textarea>
+                <label class="block text-xs font-bold text-[#574E47] mb-1">Pemegang Jabatan</label>
+                <input id="orgPersonInput" type="text" value="${escHtml(existing?.person || "")}" placeholder="Raka Pratama" class="glass-input w-full rounded-xl px-3 py-2 text-sm" />
               </div>
             </div>
             <div class="grid grid-cols-3 gap-2">
@@ -3512,7 +4406,6 @@
       c.status = document.getElementById("replyStatusInput")?.value || "Diproses";
       c.reply = document.getElementById("replyTextInput")?.value.trim() || "";
       closeDynamicModal();
-      // Jangan kirim pengumuman publik untuk laporan rahasia khusus admin
       if (!c.adminOnly) {
         pushNotification({
           title: `Update Pengaduan: ${c.title}`,
@@ -3576,8 +4469,17 @@
               <input id="memLinkInput" type="url" value="${escHtml(existing?.link || "")}" placeholder="https://..." class="glass-input w-full rounded-xl px-3 py-2 text-sm" />
             </div>
             <div>
-              <label class="block text-xs font-bold text-[#574E47] mb-1">Unggah Foto / Video / Berkas</label>
-              <input id="memFileInput" type="file" onchange="previewMemFile(event)" class="glass-input w-full rounded-xl px-2.5 py-2 text-xs file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:bg-orange-500 file:text-white file:font-bold" />
+              <label class="block text-xs font-bold text-[#574E47] mb-1">Unggah Foto / Video / Berkas atau Ambil Gambar</label>
+              <div class="flex gap-2">
+                <input id="memFileInput" type="file" onchange="previewMemFile(event)" class="hidden" />
+                <input id="memCameraInput" type="file" accept="image/*" capture="environment" onchange="previewMemFile(event)" class="hidden" />
+                <button type="button" onclick="triggerChatFileInput('memFileInput')" class="btn-glass flex-1 py-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5">
+                  <span>📁</span><span>Upload File</span>
+                </button>
+                <button type="button" onclick="triggerChatFileInput('memCameraInput')" class="btn-glass flex-1 py-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5">
+                  <span>📷</span><span>Ambil Foto</span>
+                </button>
+              </div>
               <div id="memFilePreview" class="hidden mt-2 rounded-2xl overflow-hidden border border-white/70"></div>
             </div>
           </div>
@@ -3655,6 +4557,11 @@
       showToast("Memori dihapus.");
     };
 
+    window.openMediaViewerFromImg = (el) => {
+      if (!el?.src) return;
+      openMediaViewer(el.alt || "Foto", "image", el.src);
+    };
+
     window.openMediaViewer = (title, type, src) => {
       mountDynamicModal("media", "max-w-2xl", `
         <div class="space-y-3">
@@ -3673,9 +4580,12 @@
     };
 
     // =========================================================================
-    // 11. ADAPTER MULTI-PROVIDER AI (OPENAI-COMPATIBLE + SSE STREAMING 60FPS)
+    // 11. ADAPTER MULTI-PROVIDER AI (VISION + SSE STREAMING + TYPEWRITER GEMINI)
     // =========================================================================
-    function mapAIHttpError(status) {
+    function mapAIHttpError(status, hasImage = false) {
+      if (hasImage && (status === 400 || status === 415 || status === 422)) {
+        return "Model AI saat ini belum mendukung analisis gambar (coba pakai model Vision seperti qwen2.5vl / llava / gpt-4o-mini). Foto kamu tetap tampil di chat!";
+      }
       switch (status) {
         case 401: return "Kunci API salah atau tidak valid (401). Periksa API Key di Mode Admin.";
         case 402: return "Saldo atau kuota kredit API habis (402). Silakan isi ulang atau ganti provider.";
@@ -3690,9 +4600,42 @@
       if (abortBtn) abortBtn.classList.toggle("hidden", !isStreaming);
     }
 
+    function startCommThinkingLoop(hasImage) {
+      stopCommThinkingLoop();
+      commThinkingHasImage = Boolean(hasImage);
+      commThinkingIdx = 0;
+      const phrases = commThinkingHasImage ? THINKING_PHRASES_IMAGE : THINKING_PHRASES;
+      commThinkingTimer = setInterval(() => {
+        commThinkingIdx = (commThinkingIdx + 1) % phrases.length;
+        const lbl = document.getElementById("commThinkingLabel");
+        if (lbl) lbl.textContent = phrases[commThinkingIdx];
+      }, 1800);
+    }
+
+    function stopCommThinkingLoop() {
+      if (commThinkingTimer) {
+        clearInterval(commThinkingTimer);
+        commThinkingTimer = null;
+      }
+    }
+
     window.abortActiveAIRequest = () => {
+      stopCommThinkingLoop();
       if (activeAiAbortController) {
         activeAiAbortController.abort();
+      } else if (commActiveTypewriter) {
+        const shown = commActiveTypewriter.cancel();
+        const target = (appState.communityMessages || []).slice().reverse().find((m) => m.isAI && m.isStreaming);
+        if (target) {
+          target.text = shown ? `${shown}\n\n_(Respon dihentikan)_` : "_(Respon dihentikan)_";
+          target.isStreaming = false;
+        }
+        commActiveTypewriter = null;
+        aiTypingChannel = null;
+        setAIStreamingUI(false);
+        refreshChatFeedOnly();
+        saveState();
+        showToast("Respon AI dihentikan.");
       }
     };
 
@@ -3717,6 +4660,8 @@
 
     window.setCommunityChannel = (ch) => {
       selectedCommChannel = ch;
+      activeAttachMenu = null;
+      activeMdToolbar = null;
       renderCurrentViewInstant();
     };
 
@@ -3746,6 +4691,7 @@
       const senderVal = document.getElementById("commSenderInput")?.value.trim() || (activeAdmin ? activeAdmin.name : commSenderName);
       feed.innerHTML = buildCommunityMessagesHTML(msgs, senderVal, hasPerm("manageCommunity"));
       if (pill) pill.textContent = `${msgs.length} pesan di #${selectedCommChannel}`;
+      hydrateLazyImages(feed);
       scrollChatToBottom();
     }
 
@@ -3770,6 +4716,7 @@
       return [
         "Kamu adalah 'AI 7A', asisten ramah, cerdas, dan singkat untuk grup kelas 7A SMP.",
         "Jawab dalam bahasa Indonesia santai namun sopan, maksimal 2-3 paragraf pendek atau poin ringkas.",
+        "Kamu boleh memakai format Markdown seperlunya (**tebal**, *miring*, daftar poin, tabel, atau blok kode).",
         `Hari ini: ${todayName} (${formatWIBTimestamp()})`,
         `Jadwal hari ini (${todayName}): ${todaySched}`,
         `Jadwal besok (${nextDay}): ${nextSched}`,
@@ -3796,8 +4743,8 @@
       return "";
     }
 
-    // Adapter tunggal OpenAI-Compatible (OpenRouter, TokenRouter, NousRouter, Custom, atau Proxy Backend)
-    async function requestOpenAICompatibleAI({ channel, customHistory = null, userMessage, userImage = null, senderName, onDelta, signal }) {
+    // Adapter tunggal OpenAI-Compatible (Mendukung Teks & Foto Vision, SSE Streaming)
+    async function requestOpenAICompatibleAI({ channel, customHistory = null, userMessage, imageData = null, senderName, onDelta, signal }) {
       const cfg = appState.aiPublicConfig || DEFAULT_STATE.aiPublicConfig;
       const preset = AI_PROVIDER_PRESETS[cfg.provider] || AI_PROVIDER_PRESETS.custom;
       const endpoint = buildChatCompletionsUrl(cfg.baseUrl || preset.baseUrl, cfg.proxyUrl);
@@ -3818,19 +4765,34 @@
       const historyMsgs = Array.isArray(customHistory)
         ? customHistory.slice(-6)
         : (appState.communityMessages || [])
-            .filter((m) => m.channel === channel && m.text)
+            .filter((m) => m.channel === channel && (m.text || m.imageData))
             .slice(-6)
-            .map((m) => ({
-              role: m.isAI ? "assistant" : "user",
-              content: m.isAI ? m.text : `${m.sender}: ${m.text}`
-            }));
+            .map((m) => {
+              const label = m.imageData ? `[Melampirkan foto] ${m.text || ""}`.trim() : m.text;
+              return {
+                role: m.isAI ? "assistant" : "user",
+                content: m.isAI ? label : `${m.sender}: ${label}`
+              };
+            });
+
+      const finalText = customHistory
+        ? (userMessage || "Tolong jelaskan isi foto ini dengan jelas.")
+        : `${senderName}: ${userMessage || "Tolong jelaskan isi foto ini dengan jelas."}`;
+
+      const finalUserMsg = imageData
+        ? {
+            role: "user",
+            content: [
+              { type: "text", text: finalText },
+              { type: "image_url", image_url: { url: imageData } }
+            ]
+          }
+        : { role: "user", content: finalText };
 
       const messages = [
         { role: "system", content: buildCompactClassContextForAI() },
         ...historyMsgs,
-        { role: "user", content: userImage
-            ? [{ type: "text", text: userMessage || "Jelaskan isi foto ini." }, { type: "image_url", image_url: { url: userImage } }]
-            : (customHistory ? userMessage : `${senderName}: ${userMessage}`) }
+        finalUserMsg
       ];
 
       const headers = { "Content-Type": "application/json" };
@@ -3858,7 +4820,7 @@
       }
 
       if (!response.ok) {
-        throw new Error(mapAIHttpError(response.status));
+        throw new Error(mapAIHttpError(response.status, Boolean(imageData)));
       }
 
       const contentType = (response.headers.get("content-type") || "").toLowerCase();
@@ -3871,31 +4833,11 @@
         return text || "AI tidak mengembalikan teks balasan.";
       }
 
-      // Pembacaan SSE streaming (data: {...} sampai data: [DONE]) dengan throttle 70ms via rAF
+      // Pembacaan SSE streaming (data: {...} sampai data: [DONE])
       const reader = response.body.getReader();
       const decoder = new TextDecoder("utf-8");
       let sseRemainder = "";
       let accumulated = "";
-      let rafScheduled = false;
-      let lastRenderTs = 0;
-
-      const scheduleFlush = (force = false) => {
-        if (force) {
-          if (onDelta) onDelta(accumulated, true);
-          return;
-        }
-        if (rafScheduled) return;
-        rafScheduled = true;
-        requestAnimationFrame((ts) => {
-          rafScheduled = false;
-          if (ts - lastRenderTs >= 70) {
-            lastRenderTs = ts;
-            if (onDelta) onDelta(accumulated, false);
-          } else {
-            scheduleFlush(false);
-          }
-        });
-      };
 
       while (true) {
         const { done, value } = await reader.read();
@@ -3909,7 +4851,7 @@
           if (!line || !line.startsWith("data:")) continue;
           const payload = line.slice(5).trim();
           if (payload === "[DONE]") {
-            scheduleFlush(true);
+            if (onDelta) onDelta(accumulated, true);
             return accumulated || "AI tidak mengembalikan teks balasan.";
           }
           try {
@@ -3917,15 +4859,12 @@
             const delta = parsed?.choices?.[0]?.delta?.content ?? parsed?.choices?.[0]?.message?.content ?? "";
             if (delta) {
               accumulated += delta;
-              scheduleFlush(false);
+              if (onDelta) onDelta(accumulated, false);
             }
-          } catch {
-            // Abaikan baris non-JSON yang terpotong
-          }
+          } catch {}
         }
       }
 
-      // Tangani bila server mengembalikan JSON utuh dengan content-type text/plain
       if (!accumulated && sseRemainder.trim().startsWith("{")) {
         try {
           const parsed = JSON.parse(sseRemainder.trim());
@@ -3934,16 +4873,19 @@
         } catch {}
       }
 
-      scheduleFlush(true);
+      if (onDelta) onDelta(accumulated, true);
       return accumulated || "AI tidak mengembalikan teks balasan.";
     }
 
     window.sendCommunityMessage = async (e) => {
       e?.preventDefault?.();
+      closeAttachMenus();
       const input = document.getElementById("commMessageInput");
-      const text = (input?.value || "").trim();
-      if (!text) return;
+      const rawText = (input?.value || "").trim();
+      const attachedImg = pendingCommImage ? { ...pendingCommImage } : null;
+      if (!rawText && !attachedImg) return;
 
+      const text = rawText;
       const sender = document.getElementById("commSenderInput")?.value.trim() || (activeAdmin ? activeAdmin.name : commSenderName) || "Siswa 7A";
       commSenderName = sender;
       const matchedStudent = (appState.students || []).find((s) => s.name.toLowerCase() === sender.toLowerCase());
@@ -3953,13 +4895,22 @@
       if (!appState.communityMessages) appState.communityMessages = [];
       appState.communityMessages.push({
         id: `cm-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`,
-        channel, sender, role, isAI: false, text, createdAt: formatWIBTimestamp()
+        channel,
+        sender,
+        role,
+        isAI: false,
+        text,
+        imageData: attachedImg?.dataUrl || null,
+        imageName: attachedImg?.fileName || null,
+        createdAt: formatWIBTimestamp()
       });
-      if (appState.communityMessages.length > 120) {
-        appState.communityMessages = appState.communityMessages.slice(-120);
+      if (appState.communityMessages.length > 100) {
+        appState.communityMessages = appState.communityMessages.slice(-100);
       }
 
-      input.value = "";
+      if (input) input.value = "";
+      pendingCommImage = null;
+      renderPendingChatImagePreview("komunitas");
       await saveState();
       refreshChatFeedOnly();
 
@@ -3973,24 +4924,24 @@
       }
       recordAIRateLimitCall();
 
-      // Batalkan request sebelumnya bila masih berjalan
-      if (activeAiAbortController) {
-        activeAiAbortController.abort();
-      }
+      if (activeAiAbortController) activeAiAbortController.abort();
+      if (commActiveTypewriter) commActiveTypewriter.cancel();
+
       const controller = new AbortController();
       activeAiAbortController = controller;
       setAIStreamingUI(true);
 
       aiTypingChannel = channel;
+      startCommThinkingLoop(Boolean(attachedImg));
       refreshChatFeedOnly();
 
       const aiMsgId = `cm-ai-${Date.now()}`;
       let bubbleCreated = false;
-      let streamedText = "";
 
       const ensureAIBubble = () => {
         if (bubbleCreated) return;
         bubbleCreated = true;
+        stopCommThinkingLoop();
         aiTypingChannel = null;
         appState.communityMessages.push({
           id: aiMsgId,
@@ -3998,63 +4949,100 @@
           sender: "AI 7A",
           role: "Asisten AI Kelas",
           isAI: true,
+          isStreaming: true,
           text: "",
           createdAt: formatWIBTimestamp()
         });
         refreshChatFeedOnly();
       };
 
+      const renderCommBubbleText = (partialText, keepCursor) => {
+        ensureAIBubble();
+        const bubble = document.getElementById(`bubble-${aiMsgId}`);
+        if (bubble) {
+          const cursorHtml = keepCursor ? '<span class="gemini-typing-cursor" aria-hidden="true"></span>' : "";
+          const bodyEl = bubble.querySelector(".msg-text-body");
+          if (bodyEl) {
+            bodyEl.classList.remove("hidden");
+            bodyEl.innerHTML = formatRichChatText(partialText, cursorHtml);
+          } else {
+            bubble.innerHTML = `<div class="msg-text-body md-body">${formatRichChatText(partialText, cursorHtml)}</div>`;
+          }
+          scrollChatToBottom();
+        }
+      };
+
+      let resolveTypewriter = null;
+      const typewriterDonePromise = new Promise((res) => { resolveTypewriter = res; });
+
+      const typewriter = createSmoothTypewriter(
+        (partial, keepCursor) => renderCommBubbleText(partial, keepCursor),
+        async (finalText) => {
+          const target = appState.communityMessages.find((m) => m.id === aiMsgId);
+          if (target) {
+            target.text = finalText;
+            target.isStreaming = false;
+          }
+          commActiveTypewriter = null;
+          setAIStreamingUI(false);
+          refreshChatFeedOnly();
+          playNotifPing();
+          await saveState();
+          resolveTypewriter?.();
+        }
+      );
+      commActiveTypewriter = typewriter;
+
       try {
         const finalReply = await requestOpenAICompatibleAI({
           channel,
-          userMessage: text,
+          userMessage: text || (attachedImg ? "Tolong lihat dan jelaskan gambar ini ya!" : ""),
+          imageData: attachedImg?.dataUrl || null,
           senderName: sender,
           signal: controller.signal,
           onDelta: (fullSoFar) => {
-            streamedText = fullSoFar;
-            ensureAIBubble();
-            const bubble = document.getElementById(`bubble-${aiMsgId}`);
-            if (bubble) {
-              bubble.innerHTML = formatRichChatText(fullSoFar);
-              scrollChatToBottom();
+            if (fullSoFar) {
+              ensureAIBubble();
+              typewriter.push(fullSoFar);
             }
           }
         });
 
         ensureAIBubble();
-        const target = appState.communityMessages.find((m) => m.id === aiMsgId);
-        if (target) target.text = finalReply;
-        const bubble = document.getElementById(`bubble-${aiMsgId}`);
-        if (bubble) {
-          bubble.innerHTML = formatRichChatText(finalReply);
-          scrollChatToBottom();
-        }
-        playNotifPing();
-        await saveState();
+        typewriter.finish(finalReply);
+        await typewriterDonePromise;
       } catch (err) {
+        stopCommThinkingLoop();
         aiTypingChannel = null;
+        const shown = typewriter.cancel();
+        commActiveTypewriter = null;
         if (err?.name === "AbortError") {
           if (bubbleCreated) {
             const target = appState.communityMessages.find((m) => m.id === aiMsgId);
             if (target) {
-              target.text = streamedText ? `${streamedText}\n\n_(Respon dibatalkan)_` : "_(Respon AI dibatalkan)_";
+              target.text = shown ? `${shown}\n\n_(Respon dihentikan)_` : "_(Respon AI dihentikan)_";
+              target.isStreaming = false;
             }
           }
-          showToast("Permintaan AI dibatalkan.");
+          showToast("Permintaan AI dihentikan.");
         } else {
           ensureAIBubble();
           const target = appState.communityMessages.find((m) => m.id === aiMsgId);
-          if (target) target.text = `⚠️ ${err?.message || "Terjadi kesalahan saat menghubungi server AI."}`;
+          if (target) {
+            target.text = `⚠️ ${err?.message || "Terjadi kesalahan saat menghubungi server AI."}`;
+            target.isStreaming = false;
+          }
           showToast(err?.message || "Gagal menghubungi AI.", "error");
         }
         refreshChatFeedOnly();
         await saveState();
+        setAIStreamingUI(false);
       } finally {
+        stopCommThinkingLoop();
         if (activeAiAbortController === controller) {
           activeAiAbortController = null;
         }
-        aiTypingChannel = null;
-        setAIStreamingUI(false);
+        if (!commActiveTypewriter) setAIStreamingUI(false);
       }
     };
 
@@ -4089,12 +5077,32 @@
     };
 
     // =========================================================================
-    // 11.5 HANDLER CHATBOT AI 7A PRIVAT (TERPISAH DARI KOMUNITAS)
+    // 11.5 HANDLER CHATBOT AI 7A PRIVAT (TAMBAH FOTO + MARKDOWN + ANIMASI ALA GEMINI)
     // =========================================================================
+    function startChatbotThinkingLoop(hasImage) {
+      stopChatbotThinkingLoop();
+      chatbotThinkingHasImage = Boolean(hasImage);
+      chatbotThinkingIdx = 0;
+      const phrases = chatbotThinkingHasImage ? THINKING_PHRASES_IMAGE : THINKING_PHRASES;
+      chatbotThinkingTimer = setInterval(() => {
+        chatbotThinkingIdx = (chatbotThinkingIdx + 1) % phrases.length;
+        const lbl = document.getElementById("botThinkingLabel");
+        if (lbl) lbl.textContent = phrases[chatbotThinkingIdx];
+      }, 1800);
+    }
+
+    function stopChatbotThinkingLoop() {
+      if (chatbotThinkingTimer) {
+        clearInterval(chatbotThinkingTimer);
+        chatbotThinkingTimer = null;
+      }
+    }
+
     function refreshChatbotFeedOnly() {
       const feed = document.getElementById("chatbotFeed");
       if (!feed) return;
       feed.innerHTML = buildChatbotMessagesHTML();
+      hydrateLazyImages(feed);
       scrollChatbotToBottom();
     }
 
@@ -4104,7 +5112,23 @@
     }
 
     window.abortChatbotRequest = () => {
-      if (chatbotAbortController) chatbotAbortController.abort();
+      stopChatbotThinkingLoop();
+      if (chatbotAbortController) {
+        chatbotAbortController.abort();
+      } else if (chatbotActiveTypewriter) {
+        const shown = chatbotActiveTypewriter.cancel();
+        const target = chatbotMessages.slice().reverse().find((m) => m.role === "assistant" && m.isStreaming);
+        if (target) {
+          target.text = shown ? `${shown}\n\n_(Respon dihentikan)_` : "_(Respon dihentikan)_";
+          target.isStreaming = false;
+        }
+        chatbotActiveTypewriter = null;
+        chatbotIsTyping = false;
+        setChatbotStreamingUI(false);
+        saveLocalPrefs();
+        refreshChatbotFeedOnly();
+        showToast("Respon AI dihentikan.");
+      }
     };
 
     window.useQuickChatbotPrompt = (promptText) => {
@@ -4115,12 +5139,19 @@
     };
 
     window.resetChatbotHistory = () => {
+      stopChatbotThinkingLoop();
       if (chatbotAbortController) chatbotAbortController.abort();
+      if (chatbotActiveTypewriter) {
+        chatbotActiveTypewriter.cancel();
+        chatbotActiveTypewriter = null;
+      }
+      pendingChatbotImage = null;
+      renderPendingChatImagePreview("chatbot");
       chatbotMessages = [
         {
           id: `bot-welcome-${Date.now()}`,
           role: "assistant",
-          text: "Obrolan direset! Silakan tanyakan jadwal besok, piket, atau bantuan pelajaran Kelas 7A.",
+          text: "Obrolan direset! Silakan tanyakan jadwal besok, kirim foto soal lewat tombol **+**, atau pakai format *Markdown* (`*miring*`, `_miring_`, **tebal**, ~~coret~~, dan `kode`).",
           createdAt: formatWIBTimestamp().slice(11, 16)
         }
       ];
@@ -4129,31 +5160,13 @@
       showToast("Riwayat Chatbot AI 7A direset.");
     };
 
-    let chatbotPendingImage = null;
-    window.onChatbotImagePick = (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const img = new Image();
-      img.onload = () => {
-        const scale = Math.min(1, 1024 / Math.max(img.width, img.height));
-        const canvas = document.createElement("canvas");
-        canvas.width = Math.round(img.width * scale);
-        canvas.height = Math.round(img.height * scale);
-        canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
-        chatbotPendingImage = canvas.toDataURL("image/jpeg", 0.82);
-        const prev = document.getElementById("chatbotImagePreview");
-        if (prev) { prev.innerHTML = `<img src="${chatbotPendingImage}" class="w-8 h-8 rounded-lg object-cover" /> foto siap`; prev.classList.remove("hidden"); prev.classList.add("flex"); }
-        URL.revokeObjectURL(img.src);
-      };
-      img.src = URL.createObjectURL(file);
-    };
-
     window.sendChatbotMessage = async (e) => {
       e?.preventDefault?.();
+      closeAttachMenus();
       const input = document.getElementById("chatbotInput");
-      const text = (input?.value || "").trim();
-      const imageToSend = chatbotPendingImage;
-      if (!text && !imageToSend) return;
+      const rawText = (input?.value || "").trim();
+      const attachedImg = pendingChatbotImage ? { ...pendingChatbotImage } : null;
+      if (!rawText && !attachedImg) return;
 
       const limitCheck = checkAIRateLimit();
       if (!limitCheck.allowed) {
@@ -4164,95 +5177,142 @@
 
       const timeShort = formatWIBTimestamp().slice(11, 16);
       const prevHistory = chatbotMessages
-        .filter((m) => m.text)
+        .filter((m) => m.text || m.imageData)
         .slice(-6)
-        .map((m) => ({ role: m.role, content: m.text }));
+        .map((m) => ({
+          role: m.role,
+          content: m.imageData ? `[Melampirkan foto] ${m.text || ""}`.trim() : m.text
+        }));
+
+      const userPromptText = rawText || "Tolong lihat dan jelaskan gambar ini ya!";
 
       chatbotMessages.push({
         id: `u-${Date.now()}`,
         role: "user",
-        text: text || "(mengirim foto)",
+        text: rawText,
+        imageData: attachedImg?.dataUrl || null,
+        imageName: attachedImg?.fileName || null,
         createdAt: timeShort
       });
-      input.value = "";
-      chatbotPendingImage = null;
-      const prevEl = document.getElementById("chatbotImagePreview");
-      if (prevEl) { prevEl.innerHTML = ""; prevEl.classList.add("hidden"); prevEl.classList.remove("flex"); }
+      if (input) input.value = "";
+      pendingChatbotImage = null;
+      renderPendingChatImagePreview("chatbot");
       saveLocalPrefs();
 
       if (chatbotAbortController) chatbotAbortController.abort();
+      if (chatbotActiveTypewriter) chatbotActiveTypewriter.cancel();
+
       const controller = new AbortController();
       chatbotAbortController = controller;
       chatbotIsTyping = true;
+      startChatbotThinkingLoop(Boolean(attachedImg));
       setChatbotStreamingUI(true);
       refreshChatbotFeedOnly();
 
       const aiMsgId = `a-${Date.now()}`;
       let bubbleCreated = false;
-      let streamedText = "";
 
       const ensureBotBubble = () => {
         if (bubbleCreated) return;
         bubbleCreated = true;
+        stopChatbotThinkingLoop();
         chatbotIsTyping = false;
         chatbotMessages.push({
           id: aiMsgId,
           role: "assistant",
+          isStreaming: true,
           text: "",
           createdAt: formatWIBTimestamp().slice(11, 16)
         });
         refreshChatbotFeedOnly();
       };
 
+      const renderBotBubbleText = (partialText, keepCursor) => {
+        ensureBotBubble();
+        const bubble = document.getElementById(`bot-bubble-${aiMsgId}`);
+        if (bubble) {
+          const cursorHtml = keepCursor ? '<span class="gemini-typing-cursor" aria-hidden="true"></span>' : "";
+          const bodyEl = bubble.querySelector(".msg-text-body");
+          if (bodyEl) {
+            bodyEl.classList.remove("hidden");
+            bodyEl.innerHTML = formatRichChatText(partialText, cursorHtml);
+          } else {
+            bubble.innerHTML = `<div class="msg-text-body md-body">${formatRichChatText(partialText, cursorHtml)}</div>`;
+          }
+          scrollChatbotToBottom();
+        }
+      };
+
+      let resolveTypewriter = null;
+      const typewriterDonePromise = new Promise((res) => { resolveTypewriter = res; });
+
+      const typewriter = createSmoothTypewriter(
+        (partial, keepCursor) => renderBotBubbleText(partial, keepCursor),
+        (finalText) => {
+          const target = chatbotMessages.find((m) => m.id === aiMsgId);
+          if (target) {
+            target.text = finalText;
+            target.isStreaming = false;
+          }
+          chatbotActiveTypewriter = null;
+          setChatbotStreamingUI(false);
+          playNotifPing();
+          saveLocalPrefs();
+          refreshChatbotFeedOnly();
+          resolveTypewriter?.();
+        }
+      );
+      chatbotActiveTypewriter = typewriter;
+
       try {
         const finalReply = await requestOpenAICompatibleAI({
           channel: "chatbot-private",
           customHistory: prevHistory,
-          userMessage: text,
-          userImage: imageToSend,
+          userMessage: userPromptText,
+          imageData: attachedImg?.dataUrl || null,
           senderName: "Siswa 7A",
           signal: controller.signal,
           onDelta: (fullSoFar) => {
-            streamedText = fullSoFar;
-            ensureBotBubble();
-            const bubble = document.getElementById(`bot-bubble-${aiMsgId}`);
-            if (bubble) {
-              bubble.innerHTML = formatRichChatText(fullSoFar);
-              scrollChatbotToBottom();
+            if (fullSoFar) {
+              ensureBotBubble();
+              typewriter.push(fullSoFar);
             }
           }
         });
 
         ensureBotBubble();
-        const target = chatbotMessages.find((m) => m.id === aiMsgId);
-        if (target) target.text = finalReply;
-        const bubble = document.getElementById(`bot-bubble-${aiMsgId}`);
-        if (bubble) {
-          bubble.innerHTML = formatRichChatText(finalReply);
-          scrollChatbotToBottom();
-        }
-        playNotifPing();
-        saveLocalPrefs();
+        typewriter.finish(finalReply);
+        await typewriterDonePromise;
       } catch (err) {
+        stopChatbotThinkingLoop();
         chatbotIsTyping = false;
+        const shown = typewriter.cancel();
+        chatbotActiveTypewriter = null;
         if (err?.name === "AbortError") {
           if (bubbleCreated) {
             const target = chatbotMessages.find((m) => m.id === aiMsgId);
-            if (target) target.text = streamedText ? `${streamedText}\n\n_(Respon dibatalkan)_` : "_(Respon AI dibatalkan)_";
+            if (target) {
+              target.text = shown ? `${shown}\n\n_(Respon dihentikan)_` : "_(Respon AI dihentikan)_";
+              target.isStreaming = false;
+            }
           }
-          showToast("Permintaan AI dibatalkan.");
+          showToast("Permintaan AI dihentikan.");
         } else {
           ensureBotBubble();
           const target = chatbotMessages.find((m) => m.id === aiMsgId);
-          if (target) target.text = `⚠️ ${err?.message || "Terjadi kesalahan saat menghubungi server AI."}`;
+          if (target) {
+            target.text = `⚠️ ${err?.message || "Terjadi kesalahan saat menghubungi server AI."}`;
+            target.isStreaming = false;
+          }
           showToast(err?.message || "Gagal menghubungi AI.", "error");
         }
         saveLocalPrefs();
         refreshChatbotFeedOnly();
-      } finally {
-        if (chatbotAbortController === controller) chatbotAbortController = null;
-        chatbotIsTyping = false;
         setChatbotStreamingUI(false);
+      } finally {
+        stopChatbotThinkingLoop();
+        if (chatbotAbortController === controller) chatbotAbortController = null;
+        if (!chatbotActiveTypewriter) setChatbotStreamingUI(false);
       }
     };
 
@@ -4280,8 +5340,13 @@
       }
     }
 
+    document.addEventListener("click", () => {
+      if (activeAttachMenu) closeAttachMenus();
+    });
+
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
+        closeAttachMenus();
         toggleDrawer(false);
         if (activeModalName) closeDynamicModal();
       }
