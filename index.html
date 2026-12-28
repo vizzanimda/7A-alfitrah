@@ -515,6 +515,10 @@
   <div id="modalRoot"></div>
 
   <!-- ==================== SCRIPT UTAMA PORTAL KELAS 7A ==================== -->
+  <script>
+    var __firebase_config = {"apiKey":"AIzaSyDRcyS8m96cykTLiXxAdPtvqHcKXgON-mI","authDomain":"class-project-5cbbb.firebaseapp.com","projectId":"class-project-5cbbb","storageBucket":"class-project-5cbbb.firebasestorage.app","messagingSenderId":"219489398334","appId":"1:219489398334:web:997fd45202b9ce03336b6f"};
+    var __app_id = "portal-kelas-7a";
+  </script>
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
@@ -1081,7 +1085,7 @@
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch {}
       saveLocalPrefs();
       syncGlobalChrome();
-      if (fsDocRef) {
+      if (fsDocRef && activeAdmin) {
         try { await setDoc(fsDocRef, appState, { merge: true }); } catch {}
       }
       if (activeAdmin) {
