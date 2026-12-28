@@ -5702,7 +5702,10 @@
       (function applyAdaptiveTheme() {
         function update() {
           const h = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Jakarta' })).getHours();
-          document.body.classList.toggle('theme-dark', h >= 18 || h < 6);
+          const dark = h >= 18 || h < 6;
+          document.body.classList.toggle('theme-dark', dark);
+          const meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', dark ? '#000000' : '#FFF4EA');
         }
         update();
         setInterval(update, 60000);
