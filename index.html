@@ -635,6 +635,29 @@
         animation: none;
       }
     }
+  
+    /* Tombol hari jadwal: terisi kayak air dari bawah */
+    .day-fill-btn { position: relative; overflow: hidden; isolation: isolate; transition: color .25s ease, transform .15s ease; }
+    .day-fill-btn:active { transform: scale(.96); }
+    .day-fill-btn::before {
+      content: ""; position: absolute; inset: 0; z-index: -1;
+      background: linear-gradient(180deg, #FF943D 0%, #FF6A00 100%);
+      transform: scaleY(0); transform-origin: bottom;
+      transition: transform .38s cubic-bezier(.32,.72,0,1);
+      border-radius: inherit;
+    }
+    .day-fill-btn::after {
+      content: ""; position: absolute; left: -10%; right: -10%; bottom: 0; height: 45%; z-index: -1;
+      background: radial-gradient(ellipse at 50% 100%, rgba(255,255,255,.55), rgba(255,255,255,0) 70%);
+      transform: translateY(110%); transition: transform .38s cubic-bezier(.32,.72,0,1);
+      pointer-events: none;
+    }
+    .day-fill-btn.is-active { color: #fff !important; border-color: transparent; }
+    .day-fill-btn.is-active::before { transform: scaleY(1); animation: dayFillUp .38s cubic-bezier(.32,.72,0,1); }
+    .day-fill-btn.is-active::after { transform: translateY(0); }
+    @keyframes dayFillUp { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+    .jadwal-card-in { animation: jadwalCardIn .45s cubic-bezier(.32,.72,0,1) both; }
+    @keyframes jadwalCardIn { from { opacity: 0; transform: translateY(14px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
   </style>
 </head>
 <body class="antialiased selection:bg-orange-500 selection:text-white">
@@ -2215,14 +2238,14 @@
 
           <div class="stagger-target flex items-center gap-2 overflow-x-auto pb-1">
             ${SCHOOL_DAYS.map((d) => `
-              <button onclick="selectSchedDay('${d}')" class="${d === selectedSchedDay ? "btn-orange" : "btn-glass"} px-4 py-2 rounded-2xl text-xs font-bold shrink-0">${d}</button>
+              <button onclick="selectSchedDay('${d}')" class="day-fill-btn ${d === selectedSchedDay ? "is-active" : "btn-glass"} px-4 py-2 rounded-2xl text-xs font-bold shrink-0">${d}</button>
             `).join("")}
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
             ${items.length
-              ? items.map((s) => `
-                  <div class="stagger-target glass-card-lite rounded-3xl p-4 flex flex-col justify-between gap-3">
+              ? items.map((s, idx) => `
+                  <div class="jadwal-card-in glass-card-lite rounded-3xl p-4 flex flex-col justify-between gap-3" style="animation-delay:${idx * 60}ms">
                     <div class="space-y-1.5">
                       <div class="flex items-center justify-between gap-2">
                         <span class="px-3 py-1 rounded-full text-[11px] font-extrabold bg-orange-500/15 text-orange-800">${escHtml(s.time)}</span>
