@@ -639,14 +639,32 @@
         ]
       },
       students: [
-        { id: "s-1", absen: 1, name: "Raka Pratama", gender: "L", role: "Ketua Kelas" },
-        { id: "s-2", absen: 2, name: "Alya Nabila", gender: "P", role: "Wakil Ketua" },
-        { id: "s-3", absen: 3, name: "Dimas Saputra", gender: "L", role: "Sekretaris" },
-        { id: "s-4", absen: 4, name: "Sinta Maharani", gender: "P", role: "Bendahara" },
-        { id: "s-5", absen: 5, name: "Bima Nugraha", gender: "L", role: "Seksi Kebersihan" },
-        { id: "s-6", absen: 6, name: "Nayla Azzahra", gender: "P", role: "Seksi Keamanan" },
-        { id: "s-7", absen: 7, name: "Fajar Ramadhan", gender: "L", role: "Anggota" },
-        { id: "s-8", absen: 8, name: "Keisha Putri", gender: "P", role: "Anggota" }
+        { id: "s-1", absen: 1, name: "ABHIMANA ARYASTYA SUMIRAT", gender: "L", role: "Anggota" },
+        { id: "s-2", absen: 2, name: "ABID FYAR AYYASY", gender: "L", role: "Anggota" },
+        { id: "s-3", absen: 3, name: "ANDRA ALFIAN YUSUF", gender: "L", role: "Anggota" },
+        { id: "s-4", absen: 4, name: "ANDRE ALFIAN YUSUF", gender: "L", role: "Anggota" },
+        { id: "s-5", absen: 5, name: "ATHARIZ FAVIAN CHALIEF", gender: "L", role: "Anggota" },
+        { id: "s-6", absen: 6, name: "CYKO ADITHIA ZUL JABAR", gender: "L", role: "Anggota" },
+        { id: "s-7", absen: 7, name: "DICKY SUSANTO", gender: "L", role: "Anggota" },
+        { id: "s-8", absen: 8, name: "FAIZ ABDUL AZIZ", gender: "L", role: "Anggota" },
+        { id: "s-9", absen: 9, name: "HADAYA RADITIA ALBAR", gender: "L", role: "Anggota" },
+        { id: "s-10", absen: 10, name: "HAFIZH NAUFAL SUPRIYONO", gender: "L", role: "Anggota" },
+        { id: "s-11", absen: 11, name: "HARUN", gender: "L", role: "Anggota" },
+        { id: "s-12", absen: 12, name: "MUHAMMAD AHZA ADINATA", gender: "L", role: "Anggota" },
+        { id: "s-13", absen: 13, name: "MUHAMMAD ALIF WAHYUDI", gender: "L", role: "Anggota" },
+        { id: "s-14", absen: 14, name: "MUHAMMAD DAREL ABBIYU RESTIAWAN", gender: "L", role: "Anggota" },
+        { id: "s-15", absen: 15, name: "MUHAMMAD FATHAN ALGHIFARI", gender: "L", role: "Anggota" },
+        { id: "s-16", absen: 16, name: "MUHAMMAD IQBAL AL KAUTSAR", gender: "L", role: "Anggota" },
+        { id: "s-17", absen: 17, name: "MUHAMAD IZZI NUFAIL", gender: "L", role: "Anggota" },
+        { id: "s-18", absen: 18, name: "MUHAMMAD RAKA FATHIR", gender: "L", role: "Anggota" },
+        { id: "s-19", absen: 19, name: "MUHAMAD DAFA ALBIANSYAH", gender: "L", role: "Anggota" },
+        { id: "s-20", absen: 20, name: "MUHAMAD RIZKY FADHILLAH", gender: "L", role: "Anggota" },
+        { id: "s-21", absen: 21, name: "MUHAMMAD HANIF IQFAN PRAKOSO", gender: "L", role: "Anggota" },
+        { id: "s-22", absen: 22, name: "RADEN MUHAMMAD DHIRGAM ADHYSATYA A", gender: "L", role: "Anggota" },
+        { id: "s-23", absen: 23, name: "RIZKI ARDIANSYAH", gender: "L", role: "Anggota" },
+        { id: "s-24", absen: 24, name: "RIVANO ENANDA FARES", gender: "L", role: "Anggota" },
+        { id: "s-25", absen: 25, name: "SALMAN AL PARISI NOVEBIAN", gender: "L", role: "Anggota" },
+        { id: "s-26", absen: 26, name: "VIZZAN IMDA NURROHMAN", gender: "L", role: "Anggota" }
       ],
       orgStructure: [
         { id: "o-1", tier: 1, role: "Wali Kelas 7A", person: "Ibu Ratna Sari, S.Pd", icon: "🌟", color: "#EA580C", style: "gradient", radius: "rounded-3xl", span: "2", desc: "Pembina utama, pembimbing akademik, dan wali kelas 7A." },
@@ -775,6 +793,9 @@
     }
 
     let appState = loadLocalState();
+    if (Array.isArray(appState.students) && appState.students.length === 8 && appState.students[0]?.name === "Raka Pratama") {
+      appState.students = deepClone(DEFAULT_STATE.students);
+    }
     if (!appState.aiPublicConfig) appState.aiPublicConfig = deepClone(DEFAULT_STATE.aiPublicConfig);
     if (!appState.aiPublicConfig.proxyUrl) appState.aiPublicConfig.proxyUrl = DEFAULT_STATE.aiPublicConfig.proxyUrl;
     let aiLocalSecret = loadLocalAISecret();
