@@ -915,6 +915,20 @@
       animation: starTwinkle 11s ease-in-out -5s infinite alternate-reverse;
     }
     @keyframes starTwinkle { from { opacity: .15; } to { opacity: 1; } }
+  
+    /* Garis oranye berjalan pelan di bawah status bar */
+    .glass-topbar::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px;
+      background: linear-gradient(90deg,
+        transparent 0%, rgba(255,106,0,.15) 18%, #FF6A00 38%, #FFB37A 50%, #FF6A00 62%, rgba(255,106,0,.15) 82%, transparent 100%);
+      background-size: 220% 100%;
+      animation: topbarLineFlow 9s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+    @keyframes topbarLineFlow {
+      from { background-position: 115% 0; opacity: .75; }
+      to { background-position: -15% 0; opacity: 1; }
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-orange-500 selection:text-white">
