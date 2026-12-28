@@ -658,6 +658,55 @@
     @keyframes dayFillUp { from { transform: scaleY(0); } to { transform: scaleY(1); } }
     .jadwal-card-in { animation: jadwalCardIn .45s cubic-bezier(.32,.72,0,1) both; }
     @keyframes jadwalCardIn { from { opacity: 0; transform: translateY(14px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+  
+    /* ===== Adaptive theme: terang siang / gelap malam ===== */
+    body, .glass-card-lite, .glass-sub-lite, .glass-topbar, .btn-glass, .glass-input, .glass-drawer-true {
+      transition: background-color .6s ease, background .6s ease, color .6s ease, border-color .6s ease;
+    }
+    body.theme-dark { color: #F5EDE6; background-color: #14100D; }
+    body.theme-dark .ambient-static-bg {
+      background:
+        radial-gradient(circle at 10% 10%, rgba(255, 106, 0, 0.22) 0%, rgba(255, 106, 0, 0) 44%),
+        radial-gradient(circle at 90% 18%, rgba(124, 58, 237, 0.20) 0%, rgba(124, 58, 237, 0) 46%),
+        radial-gradient(circle at 50% 92%, rgba(255, 106, 0, 0.14) 0%, rgba(255, 106, 0, 0) 50%),
+        linear-gradient(135deg, #171310 0%, #1E1712 48%, #120E0B 100%);
+    }
+    body.theme-dark .glass-topbar {
+      background: linear-gradient(135deg, rgba(34, 27, 21, 0.96) 0%, rgba(26, 20, 16, 0.94) 100%);
+      border-bottom-color: rgba(255, 255, 255, 0.08);
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+    }
+    body.theme-dark .glass-card-lite, body.theme-dark .glass-modal-true {
+      background: linear-gradient(160deg, rgba(44, 35, 27, 0.92) 0%, rgba(32, 25, 20, 0.92) 100%) !important;
+      border-color: rgba(255, 255, 255, 0.09) !important;
+      color: #F5EDE6;
+    }
+    body.theme-dark .glass-sub-lite {
+      background: rgba(255, 255, 255, 0.05) !important;
+      border-color: rgba(255, 255, 255, 0.08) !important;
+      color: #D8C9BB;
+    }
+    body.theme-dark .glass-drawer-true {
+      background: linear-gradient(160deg, rgba(38, 30, 24, 0.98) 0%, rgba(28, 22, 18, 0.98) 100%);
+      border-right-color: rgba(255, 255, 255, 0.08);
+    }
+    body.theme-dark .btn-glass {
+      background: rgba(255, 255, 255, 0.07) !important;
+      border-color: rgba(255, 255, 255, 0.12) !important;
+      color: #F5EDE6 !important;
+    }
+    body.theme-dark .glass-input {
+      background: rgba(255, 255, 255, 0.06) !important;
+      border-color: rgba(255, 255, 255, 0.14) !important;
+      color: #F5EDE6 !important;
+    }
+    body.theme-dark .glass-input::placeholder { color: #A08E7D; }
+    body.theme-dark [class*="text-[#1E1B18]"] { color: #F5EDE6 !important; }
+    body.theme-dark [class*="text-[#574E47]"] { color: #C4B2A2 !important; }
+    body.theme-dark .drawer-item { color: #EDE2D6; }
+    body.theme-dark .chat-bubble-ai { background: rgba(255,255,255,0.07) !important; color: #F5EDE6; border-color: rgba(255,255,255,0.1) !important; }
+    body.theme-dark .md-body, body.theme-dark .msg-text-body { color: #F5EDE6; }
+    body.theme-dark select.glass-input option { background: #241C16; color: #F5EDE6; }
   </style>
 </head>
 <body class="antialiased selection:bg-orange-500 selection:text-white">
@@ -5392,5 +5441,17 @@
       initFirebase();
     });
   </script>
-</body>
+
+    <script>
+      // Adaptive theme: gelap 18.00-05.59 WIB, terang selain itu; cek tiap menit
+      (function applyAdaptiveTheme() {
+        function update() {
+          const h = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Jakarta' })).getHours();
+          document.body.classList.toggle('theme-dark', h >= 18 || h < 6);
+        }
+        update();
+        setInterval(update, 60000);
+      })();
+    </script>
+  </body>
 </html>
