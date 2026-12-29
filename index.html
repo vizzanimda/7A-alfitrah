@@ -1038,7 +1038,7 @@
   
     /* Jam digital: angka bergulir ke atas */
     .roll-digit { display: inline-block; height: 1em; overflow: hidden; vertical-align: -0.12em; }
-    .roll-strip { display: flex; flex-direction: column; transition: transform .55s cubic-bezier(.22,1,.36,1); }
+    .roll-strip { display: flex; flex-direction: column; transition: transform .45s cubic-bezier(.3,1.35,.5,1); }
     .roll-strip > span { height: 1em; line-height: 1em; }
   </style>
 </head>
@@ -5807,7 +5807,19 @@
       }
 
       const homeClock = document.getElementById("homeWibClock");
-      if (homeClock) homeClock.textContent = `${hh}:${mm}:${ss}`;
+      if (homeClock) {
+        const hms = `${hh}:${mm}:${ss}`;
+        if (!homeClock.dataset.rolling) {
+          homeClock.dataset.rolling = "1";
+          homeClock.innerHTML = hms.split("").map((ch) => ch === ":"
+            ? "<span>:</span>"
+            : `<span class="roll-digit"><span class="roll-strip">${"0123456789".split("").map((d) => `<span>${d}</span>`).join("")}</span></span>`
+          ).join("");
+        }
+        const strips = homeClock.querySelectorAll(".roll-strip");
+        const digits = hms.replace(/:/g, "").split("");
+        strips.forEach((strip, i) => { strip.style.transform = `translateY(-${Number(digits[i])}em)`; });
+      }
 
       const todayKey = `${wib.getFullYear()}-${wib.getMonth() + 1}-${wib.getDate()}_${hhmm}`;
       if (alarmConfig.enabled && alarmConfig.time === hhmm && alarmConfig.lastTriggered !== todayKey) {
