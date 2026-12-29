@@ -1109,6 +1109,15 @@
       box-shadow: 0 0 26px 8px rgba(240,238,220,.35), inset -8px -6px 14px rgba(120,115,95,.35);
       transition: left 60s linear, top 60s linear, opacity 1.5s ease; }
     body.theme-dark #realMoon { opacity: 1; }
+  
+    /* Bintang di atas kabut & awan */
+    .ambient-static-bg { z-index: 0; }
+    #nightFog { z-index: 1; }
+    .day-cloud { z-index: 1 !important; }
+    body.theme-dark .ambient-static-bg::before,
+    body.theme-dark .ambient-static-bg::after { z-index: 2; position: relative; }
+    #realMoon { z-index: 2; }
+    #realSun { z-index: 2; }
   </style>
 </head>
 <body class="antialiased selection:bg-orange-500 selection:text-white">
