@@ -1110,6 +1110,7 @@
       </div>
 
       <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button id="cmdkBtn" aria-label="Cari halaman" title="Cari halaman (Ctrl+K)" class="btn-glass w-10 h-10 rounded-2xl flex items-center justify-center shrink-0 text-base">🔍</button>
         <span class="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-white/65 border border-white/80">
           <span id="miniWibClock" class="text-[11px] font-extrabold text-orange-800 tabular-nums">--:-- WIB</span>
         </span>
@@ -5940,6 +5941,8 @@
           window.anime({ targets: '#appRoot .glass-card-lite', translateX: [-26, 0], opacity: [0, 1],
             delay: window.anime.stagger(55), duration: 620, easing: 'easeOutElastic(1, .75)' });
         };
+        let tries = 0;
+        const bootAnim = setInterval(() => { tries++; if (window.anime) { animateCards(); clearInterval(bootAnim); } if (tries > 20) clearInterval(bootAnim); }, 250);
         const root = document.getElementById('appRoot');
         if (root) new MutationObserver(() => { clearTimeout(root._animT); root._animT = setTimeout(animateCards, 60); })
           .observe(root, { childList: true });
@@ -5973,6 +5976,9 @@
           if (e.key === 'Escape') cmdk.classList.remove('is-on');
         });
         input.addEventListener('input', () => renderList(input.value));
+        document.getElementById('cmdkBtn')?.addEventListener('click', () => {
+          cmdk.classList.add('is-on'); input.value = ''; renderList(''); setTimeout(() => input.focus(), 30);
+        });
         cmdk.addEventListener('click', (e) => { if (e.target === cmdk) cmdk.classList.remove('is-on'); });
       })();
     </script>
