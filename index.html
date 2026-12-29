@@ -990,6 +990,12 @@
       to { transform: translateX(0); }
     }
   
+  
+    /* Awan ☁️ melayang siang hari */
+    .day-cloud { position: fixed; z-index: 0; pointer-events: none; line-height: 1;
+      animation: dayCloudMove linear infinite; will-change: transform; }
+    body.theme-dark .day-cloud { display: none; }
+    @keyframes dayCloudMove { from { transform: translateX(-18vw); } to { transform: translateX(112vw); } }
   </style>
 </head>
 <body class="antialiased selection:bg-orange-500 selection:text-white">
@@ -5740,6 +5746,26 @@
         }
         update();
         setInterval(update, 60000);
+      })();
+    </script>
+  
+    <script>
+      (function addDayClouds() {
+        const specs = [
+          { top: '72px', size: '54px', dur: '85s', delay: '-30s', op: '.95' },
+          { top: '130px', size: '38px', dur: '110s', delay: '-70s', op: '.8' },
+          { top: '210px', size: '64px', dur: '95s', delay: '-12s', op: '.9' },
+          { top: '320px', size: '42px', dur: '120s', delay: '-95s', op: '.75' },
+          { top: '90px', size: '30px', dur: '75s', delay: '-55s', op: '.7' }
+        ];
+        specs.forEach(s => {
+          const el = document.createElement('div');
+          el.className = 'day-cloud';
+          el.textContent = '☁️';
+          el.style.top = s.top; el.style.left = '0'; el.style.fontSize = s.size;
+          el.style.opacity = s.op; el.style.animationDuration = s.dur; el.style.animationDelay = s.delay;
+          document.body.appendChild(el);
+        });
       })();
     </script>
   </body>
