@@ -1051,6 +1051,19 @@
     .btn-orange { border-radius: 980px !important; box-shadow: 0 6px 18px rgba(234,88,12,.28); }
     .btn-glass, .glass-input { border-radius: 16px !important; }
     #appRoot { -webkit-overflow-scrolling: touch; }
+  
+    /* Sinar matahari panjang dari pojok kanan atas (siang) */
+    body:not(.theme-dark)::before {
+      content: ""; position: fixed; top: -320px; right: -320px; width: 760px; height: 760px;
+      border-radius: 50%; pointer-events: none; z-index: 0;
+      background:
+        radial-gradient(circle, rgba(255,205,80,.85) 0%, rgba(255,170,50,.45) 18%, rgba(255,150,40,.16) 38%, transparent 62%),
+        repeating-conic-gradient(from 0deg, rgba(255,180,60,.14) 0deg 6deg, transparent 6deg 18deg);
+      -webkit-mask-image: radial-gradient(circle, #000 0%, transparent 68%);
+      mask-image: radial-gradient(circle, #000 0%, transparent 68%);
+      animation: sunRays 90s linear infinite;
+    }
+    @keyframes sunRays { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
   </style>
 </head>
 <body class="antialiased selection:bg-orange-500 selection:text-white">
