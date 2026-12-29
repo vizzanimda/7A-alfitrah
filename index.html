@@ -1023,8 +1023,8 @@
       *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
     }
   
-    /* Drawer: meluncur dari atas, satu kesatuan */
-    .nav-drawer { transform: translate3d(0, -105%, 0) !important; transition: transform .45s cubic-bezier(.32,.72,0,1) !important; }
+    /* Drawer meluncur kiri ke kanan; item masuk satu-satu dari atas ke bawah */
+    .nav-drawer { transform: translate3d(-105%, 0, 0) !important; transition: transform .42s cubic-bezier(.32,.72,0,1) !important; }
     .nav-drawer.is-open { transform: translate3d(0, 0, 0) !important; }
     #hamburgerBtn { transition: transform .25s cubic-bezier(.34,1.4,.64,1); }
     #hamburgerBtn:active { transform: scale(.88) rotate(-8deg); }
@@ -5978,6 +5978,19 @@
         const root = document.getElementById('appRoot');
         if (root) new MutationObserver(() => { clearTimeout(root._animT); root._animT = setTimeout(animateCards, 80); })
           .observe(root, { childList: true });
+      })();
+    </script>
+  
+    <script>
+      (function drawerItemsStagger() {
+        const drawer = document.getElementById('navDrawer');
+        if (!drawer) return;
+        new MutationObserver(() => {
+          if (!drawer.classList.contains('is-open') || !window.anime) return;
+          window.anime.remove('#navDrawer .drawer-item');
+          window.anime({ targets: '#navDrawer .drawer-item', translateX: [-34, 0], opacity: [0, 1],
+            delay: window.anime.stagger(55, { start: 90 }), duration: 520, easing: 'easeOutCubic' });
+        }).observe(drawer, { attributes: true, attributeFilter: ['class'] });
       })();
     </script>
   </body>
