@@ -1035,6 +1035,11 @@
     .nav-drawer.is-open .drawer-item:nth-child(8) { animation-delay: .28s; }
     #hamburgerBtn { transition: transform .25s cubic-bezier(.34,1.4,.64,1); }
     #hamburgerBtn:active { transform: scale(.88) rotate(-8deg); }
+  
+    /* Jam digital: angka bergulir ke atas */
+    .roll-digit { display: inline-block; height: 1em; overflow: hidden; vertical-align: -0.12em; }
+    .roll-strip { display: flex; flex-direction: column; transition: transform .55s cubic-bezier(.22,1,.36,1); }
+    .roll-strip > span { height: 1em; line-height: 1em; }
   </style>
 </head>
 <body class="antialiased selection:bg-orange-500 selection:text-white">
@@ -1078,13 +1083,6 @@
 
       <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
         <span class="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-white/65 border border-white/80">
-          <svg id="analogClock" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="12" cy="12" r="10" fill="none" stroke="#EA580C" stroke-width="1.6"/>
-            <line id="clockHour" x1="12" y1="12" x2="12" y2="7.4" stroke="#1E1B18" stroke-width="1.9" stroke-linecap="round"/>
-            <line id="clockMinute" x1="12" y1="12" x2="12" y2="5.2" stroke="#EA580C" stroke-width="1.5" stroke-linecap="round"/>
-            <line id="clockSecond" x1="12" y1="13.6" x2="12" y2="4.6" stroke="#F59E0B" stroke-width="0.8" stroke-linecap="round"/>
-            <circle cx="12" cy="12" r="1.15" fill="#EA580C"/>
-          </svg>
           <span id="miniWibClock" class="text-[11px] font-extrabold text-orange-800 tabular-nums">--:-- WIB</span>
         </span>
 
@@ -5795,7 +5793,18 @@
       const hhmm = `${hh}:${mm}`;
 
       const miniClock = document.getElementById("miniWibClock");
-      if (miniClock) miniClock.textContent = `${hhmm} WIB`;
+      if (miniClock) {
+        if (!miniClock.dataset.rolling) {
+          miniClock.dataset.rolling = "1";
+          miniClock.innerHTML = hhmm.split("").map((ch) => ch === ":"
+            ? "<span>:</span>"
+            : `<span class="roll-digit"><span class="roll-strip">${"0123456789".split("").map((d) => `<span>${d}</span>`).join("")}</span></span>`
+          ).join("") + "<span>&nbsp;WIB</span>";
+        }
+        const strips = miniClock.querySelectorAll(".roll-strip");
+        const digits = hhmm.replace(":", "").split("");
+        strips.forEach((strip, i) => { strip.style.transform = `translateY(-${Number(digits[i])}em)`; });
+      }
 
       const homeClock = document.getElementById("homeWibClock");
       if (homeClock) homeClock.textContent = `${hh}:${mm}:${ss}`;
@@ -5872,19 +5881,5 @@
       })();
     </script>
   
-    <script>
-      (function analogClockTick() {
-        function tick() {
-          const now = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Jakarta' }));
-          const s = now.getSeconds() + now.getMilliseconds() / 1000;
-          const m = now.getMinutes() + s / 60;
-          const h = (now.getHours() % 12) + m / 60;
-          const set = (id, deg) => { const el = document.getElementById(id); if (el) el.setAttribute('transform', 'rotate(' + deg + ' 12 12)'); };
-          set('clockSecond', s * 6); set('clockMinute', m * 6); set('clockHour', h * 30);
-          requestAnimationFrame(tick);
-        }
-        tick();
-      })();
-    </script>
   </body>
 </html>
