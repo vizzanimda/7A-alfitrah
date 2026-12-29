@@ -1074,6 +1074,34 @@
     p { line-height: 1.55; }
     .btn-orange { box-shadow: none !important; }
     body:not(.theme-dark) .glass-card-lite { border-color: rgba(120,72,20,.10) !important; }
+  
+    /* ===== Perfeksionis pass ===== */
+    .btn-orange { background: linear-gradient(135deg, #C2410C, #EA580C) !important; color: #FFF7ED !important; }
+    button, .drawer-item { min-height: 44px; }
+    .drawer-item { padding-top: 10px; padding-bottom: 10px; }
+    ::selection { background: rgba(234,88,12,.28); }
+    img { max-width: 100%; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  
+    /* ===== Langit realistis ===== */
+    #realSun { position: fixed; z-index: 0; width: 54px; height: 54px; border-radius: 50%;
+      pointer-events: none; transform: translate(-50%, -50%);
+      background: radial-gradient(circle, #FFF7D6 0%, #FFD166 45%, rgba(255,170,60,.0) 72%);
+      transition: left 60s linear, top 60s linear, opacity 1s ease; }
+    body.theme-dark #realSun { opacity: 0; }
+    body:not(.theme-dark) .ambient-static-bg::before { display: none; } /* matahari lama mati */
+    #nightFog { position: fixed; left: -20%; right: -20%; bottom: -6%; height: 34vh; z-index: 0;
+      pointer-events: none; opacity: 0; transition: opacity 2s ease;
+      background: radial-gradient(ellipse at 30% 100%, rgba(180,200,230,.28), transparent 60%),
+                  radial-gradient(ellipse at 70% 100%, rgba(160,185,220,.22), transparent 60%);
+      filter: blur(18px); animation: fogDrift 46s ease-in-out infinite alternate; }
+    body.theme-dark #nightFog { opacity: 1; }
+    @keyframes fogDrift { from { transform: translateX(-3%);} to { transform: translateX(3%);} }
+    body.theme-dark { background-color: #0A1628 !important; }
+    body.theme-dark .ambient-static-bg { background: linear-gradient(180deg, #0A1628 0%, #10233F 55%, #16294A 100%) !important; }
+    body.theme-dark .day-cloud { display: block !important; opacity: .14 !important; filter: brightness(.75); }
   </style>
 </head>
 <body class="antialiased selection:bg-orange-500 selection:text-white">
@@ -6000,6 +6028,41 @@
           window.anime({ targets: '#navDrawer .drawer-item', translateX: [-34, 0], opacity: [0, 1],
             delay: window.anime.stagger(55, { start: 90 }), duration: 520, easing: 'easeOutCubic' });
         }).observe(drawer, { attributes: true, attributeFilter: ['class'] });
+      })();
+    </script>
+    <div id="realSun"></div>
+  <div id="nightFog"></div>
+
+    <script>
+      (function realisticSky() {
+        const sun = document.getElementById('realSun');
+        const bg = document.querySelector('.ambient-static-bg');
+        const lerp = (a,b,f)=>Math.round(a+(b-a)*f);
+        const mix = (c1,c2,f)=>`rgb(${lerp(c1[0],c2[0],f)},${lerp(c1[1],c2[1],f)},${lerp(c1[2],c2[2],f)})`;
+        const stops = [ // [jam, atas, bawah]
+          [6,  [255,214,170],[255,240,220]],
+          [9,  [190,225,250],[255,244,230]],
+          [15, [175,220,250],[255,242,225]],
+          [17.5,[255,190,140],[255,225,200]],
+          [18, [120,140,190],[255,205,170]]
+        ];
+        function tick() {
+          const now = new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Jakarta'}));
+          const h = now.getHours() + now.getMinutes()/60;
+          if (h >= 6 && h < 18) {
+            const f = (h - 6) / 12;                       // timur -> barat
+            sun.style.left = (8 + f * 84) + 'vw';
+            sun.style.top = (34 - Math.sin(f * Math.PI) * 22) + 'vh'; // busur
+            for (let i = 0; i < stops.length - 1; i++) {
+              if (h >= stops[i][0] && h <= stops[i+1][0]) {
+                const g = (h - stops[i][0]) / (stops[i+1][0] - stops[i][0]);
+                if (bg) bg.style.background = `linear-gradient(180deg, ${mix(stops[i][1],stops[i+1][1],g)} 0%, ${mix(stops[i][2],stops[i+1][2],g)} 100%)`;
+                break;
+              }
+            }
+          } else if (bg) bg.style.background = '';
+        }
+        tick(); setInterval(tick, 60000);
       })();
     </script>
   </body>
