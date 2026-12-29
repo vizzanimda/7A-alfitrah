@@ -1068,13 +1068,6 @@
     body.theme-dark .cmdk-box { background: rgba(24,20,18,.97); color: #F5EDE6; }
     .cmdk-item { display: flex; width: 100%; text-align: left; padding: 12px 16px; font-size: 14px; font-weight: 700; }
     .cmdk-item:hover, .cmdk-item.is-sel { background: rgba(234,88,12,.14); }
-    /* Toggle tema matahari/bulan */
-    #themeToggleFab { position: fixed; right: 16px; bottom: 88px; z-index: 90; width: 46px; height: 46px;
-      border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px;
-      background: rgba(255,251,246,.9); border: 1px solid rgba(234,88,12,.35);
-      box-shadow: 0 10px 26px rgba(120,60,10,.25); transition: transform .35s cubic-bezier(.34,1.56,.64,1); }
-    #themeToggleFab:active { transform: scale(.85) rotate(40deg); }
-    body.theme-dark #themeToggleFab { background: rgba(24,20,18,.9); }
   </style>
 </head>
 <body class="antialiased selection:bg-orange-500 selection:text-white">
@@ -5937,7 +5930,6 @@
       <div id="cmdkList"></div>
     </div>
   </div>
-  <button id="themeToggleFab" aria-label="Ganti tema terang/gelap" title="Ganti tema">🌙</button>
 
     <script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js" defer></script>
     <script>
@@ -5982,11 +5974,6 @@
         });
         input.addEventListener('input', () => renderList(input.value));
         cmdk.addEventListener('click', (e) => { if (e.target === cmdk) cmdk.classList.remove('is-on'); });
-        // Toggle tema manual matahari/bulan
-        const fab = document.getElementById('themeToggleFab');
-        const syncFab = () => { fab.textContent = document.body.classList.contains('theme-dark') ? '☀️' : '🌙'; };
-        fab.addEventListener('click', () => { document.body.classList.toggle('theme-dark'); syncFab(); });
-        setInterval(syncFab, 2000); syncFab();
       })();
     </script>
   </body>
