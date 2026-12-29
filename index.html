@@ -1065,6 +1065,15 @@
   
     /* Animasi dipegang library (Anime.js/Motion), CSS kartu dimatikan */
     .glass-card-lite { animation: none !important; }
+  
+    /* ===== Taste pass: tenang, lapang, satu aksen ===== */
+    #appRoot { padding-left: 18px; padding-right: 18px; }
+    .glass-card-lite { border-radius: 26px !important; }
+    #appRoot .glass-card-lite:first-child::after { display: none; } /* shimmer dimatikan */
+    h1, h2 { letter-spacing: -0.02em; line-height: 1.12; }
+    p { line-height: 1.55; }
+    .btn-orange { box-shadow: none !important; }
+    body:not(.theme-dark) .glass-card-lite { border-color: rgba(120,72,20,.10) !important; }
   </style>
 </head>
 <body class="antialiased selection:bg-orange-500 selection:text-white">
@@ -2499,7 +2508,7 @@
                   Selamat Datang di <span class="text-orange-600">Kelas 7A</span>
                 </h1>
                 <p class="text-xs sm:text-sm text-[#574E47] leading-relaxed">
-                  Akses cepat jadwal pelajaran, daftar siswa, struktur organisasi kustom, alarm belajar besok, piket, pengaduan, memori kelas, dan Komunitas AI dalam satu aplikasi modern.
+                  Jadwal, siswa, piket, memori kelas, dan chatbot AI — semua di satu tempat.
                 </p>
                 <div class="flex flex-wrap gap-2 pt-1">
                   <button onclick="navigateTo('jadwal')" class="btn-orange px-4 py-2 rounded-2xl text-xs font-bold">Lihat Jadwal</button>
