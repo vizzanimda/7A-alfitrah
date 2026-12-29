@@ -1068,6 +1068,23 @@
     body.theme-dark .cmdk-box { background: rgba(24,20,18,.97); color: #F5EDE6; }
     .cmdk-item { display: flex; width: 100%; text-align: left; padding: 12px 16px; font-size: 14px; font-weight: 700; }
     .cmdk-item:hover, .cmdk-item.is-sel { background: rgba(234,88,12,.14); }
+  
+    /* Semua animasi CSS: kartu elastis bersusun kiri ke kanan, atas ke bawah */
+    @keyframes cardSpring {
+      0% { opacity: 0; transform: translateX(-46px) scale(.96); }
+      55% { opacity: 1; transform: translateX(7px) scale(1.012); }
+      75% { transform: translateX(-3px) scale(.998); }
+      90% { transform: translateX(1.5px); }
+      100% { opacity: 1; transform: none; }
+    }
+    .glass-card-lite { animation: cardSpring .75s cubic-bezier(.22,1,.36,1) both !important; }
+    .glass-card-lite:nth-child(2) { animation-delay: .07s !important; }
+    .glass-card-lite:nth-child(3) { animation-delay: .14s !important; }
+    .glass-card-lite:nth-child(4) { animation-delay: .21s !important; }
+    .glass-card-lite:nth-child(5) { animation-delay: .28s !important; }
+    .glass-card-lite:nth-child(6) { animation-delay: .35s !important; }
+    .glass-card-lite:nth-child(7) { animation-delay: .42s !important; }
+    .glass-card-lite:nth-child(8) { animation-delay: .49s !important; }
   </style>
 </head>
 <body class="antialiased selection:bg-orange-500 selection:text-white">
@@ -1110,7 +1127,6 @@
       </div>
 
       <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-        <button id="cmdkBtn" aria-label="Cari halaman" title="Cari halaman (Ctrl+K)" class="btn-glass w-10 h-10 rounded-2xl flex items-center justify-center shrink-0 text-base">🔍</button>
         <span class="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-white/65 border border-white/80">
           <span id="miniWibClock" class="text-[11px] font-extrabold text-orange-800 tabular-nums">--:-- WIB</span>
         </span>
@@ -5932,21 +5948,8 @@
     </div>
   </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js"></script>
     <script>
       (function eightLibPack() {
-        // Anime.js + Motion: kartu masuk bersusun spring dari kiri
-        const animateCards = () => {
-          if (!window.anime) return;
-          document.querySelectorAll('#appRoot .glass-card-lite').forEach((el) => { el.style.animation = 'none'; });
-          window.anime({ targets: '#appRoot .glass-card-lite', translateX: [-46, 0], scale: [.96, 1], opacity: [0, 1],
-            delay: window.anime.stagger(70), duration: 900, easing: 'easeOutElastic(1, .55)' });
-        };
-        let tries = 0;
-        const bootAnim = setInterval(() => { tries++; if (window.anime) { animateCards(); clearInterval(bootAnim); } if (tries > 20) clearInterval(bootAnim); }, 250);
-        const root = document.getElementById('appRoot');
-        if (root) new MutationObserver(() => { clearTimeout(root._animT); root._animT = setTimeout(animateCards, 60); })
-          .observe(root, { childList: true });
         // react-dropzone: overlay seret file
         const overlay = document.getElementById('dropOverlay');
         let dragDepth = 0;
@@ -5977,9 +5980,6 @@
           if (e.key === 'Escape') cmdk.classList.remove('is-on');
         });
         input.addEventListener('input', () => renderList(input.value));
-        document.getElementById('cmdkBtn')?.addEventListener('click', () => {
-          cmdk.classList.add('is-on'); input.value = ''; renderList(''); setTimeout(() => input.focus(), 30);
-        });
         cmdk.addEventListener('click', (e) => { if (e.target === cmdk) cmdk.classList.remove('is-on'); });
       })();
     </script>
