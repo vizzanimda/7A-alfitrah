@@ -1077,7 +1077,16 @@
       </div>
 
       <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-        <span id="miniWibClock" class="px-2.5 py-1 rounded-xl bg-white/65 border border-white/80 text-[11px] font-extrabold text-orange-800 tabular-nums">--:-- WIB</span>
+        <span class="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-white/65 border border-white/80">
+          <svg id="analogClock" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" fill="none" stroke="#EA580C" stroke-width="1.6"/>
+            <line id="clockHour" x1="12" y1="12" x2="12" y2="7.4" stroke="#1E1B18" stroke-width="1.9" stroke-linecap="round"/>
+            <line id="clockMinute" x1="12" y1="12" x2="12" y2="5.2" stroke="#EA580C" stroke-width="1.5" stroke-linecap="round"/>
+            <line id="clockSecond" x1="12" y1="13.6" x2="12" y2="4.6" stroke="#F59E0B" stroke-width="0.8" stroke-linecap="round"/>
+            <circle cx="12" cy="12" r="1.15" fill="#EA580C"/>
+          </svg>
+          <span id="miniWibClock" class="text-[11px] font-extrabold text-orange-800 tabular-nums">--:-- WIB</span>
+        </span>
 
         <button onclick="openNotificationsModal()" aria-label="Buka Pusat Notifikasi" class="relative btn-glass w-10 h-10 rounded-2xl flex items-center justify-center">
           <svg class="w-5 h-5 text-orange-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -5860,6 +5869,21 @@
           el.style.opacity = s.op; el.style.animationDuration = s.dur; el.style.animationDelay = s.delay;
           document.body.appendChild(el);
         });
+      })();
+    </script>
+  
+    <script>
+      (function analogClockTick() {
+        function tick() {
+          const now = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Jakarta' }));
+          const s = now.getSeconds() + now.getMilliseconds() / 1000;
+          const m = now.getMinutes() + s / 60;
+          const h = (now.getHours() % 12) + m / 60;
+          const set = (id, deg) => { const el = document.getElementById(id); if (el) el.setAttribute('transform', 'rotate(' + deg + ' 12 12)'); };
+          set('clockSecond', s * 6); set('clockMinute', m * 6); set('clockHour', h * 30);
+          requestAnimationFrame(tick);
+        }
+        tick();
       })();
     </script>
   </body>
