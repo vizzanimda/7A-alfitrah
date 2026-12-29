@@ -1102,6 +1102,13 @@
     body.theme-dark { background-color: #0A1628 !important; }
     body.theme-dark .ambient-static-bg { background: linear-gradient(180deg, #0A1628 0%, #10233F 55%, #16294A 100%) !important; }
     body.theme-dark .day-cloud { display: block !important; opacity: .14 !important; filter: brightness(.75); }
+  
+    #realMoon { position: fixed; z-index: 0; width: 44px; height: 44px; border-radius: 50%;
+      pointer-events: none; transform: translate(-50%, -50%); opacity: 0;
+      background: radial-gradient(circle at 38% 38%, #FDFBF3, #E8E2D0 55%, #CFC7AE);
+      box-shadow: 0 0 26px 8px rgba(240,238,220,.35), inset -8px -6px 14px rgba(120,115,95,.35);
+      transition: left 60s linear, top 60s linear, opacity 1.5s ease; }
+    body.theme-dark #realMoon { opacity: 1; }
   </style>
 </head>
 <body class="antialiased selection:bg-orange-500 selection:text-white">
@@ -6032,10 +6039,12 @@
     </script>
     <div id="realSun"></div>
   <div id="nightFog"></div>
+  <div id="realMoon"></div>
 
     <script>
       (function realisticSky() {
         const sun = document.getElementById('realSun');
+        const moon = document.getElementById('realMoon');
         const bg = document.querySelector('.ambient-static-bg');
         const lerp = (a,b,f)=>Math.round(a+(b-a)*f);
         const mix = (c1,c2,f)=>`rgb(${lerp(c1[0],c2[0],f)},${lerp(c1[1],c2[1],f)},${lerp(c1[2],c2[2],f)})`;
@@ -6060,7 +6069,13 @@
                 break;
               }
             }
-          } else if (bg) bg.style.background = '';
+          } else {
+            if (bg) bg.style.background = '';
+            const nh = h >= 18 ? h - 18 : h + 6;         // 0..12 sejak 18.00
+            const f = nh / 12;                            // timur -> barat
+            moon.style.left = (10 + f * 80) + 'vw';
+            moon.style.top = (32 - Math.sin(f * Math.PI) * 20) + 'vh';
+          }
         }
         tick(); setInterval(tick, 60000);
       })();
