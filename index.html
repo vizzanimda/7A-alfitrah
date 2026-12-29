@@ -2069,6 +2069,7 @@
       if (!PAGE_TITLES[viewName]) viewName = "beranda";
       const token = ++navToken;
       currentView = viewName;
+      try { document.cookie = "portal7a_view=" + encodeURIComponent(viewName) + "; path=/; max-age=" + (60*60*24*30) + "; SameSite=Lax"; } catch (e) {}
       activeAttachMenu = null;
       activeMdToolbar = null;
 
@@ -5818,7 +5819,8 @@
       syncGlobalChrome();
       updateClockTick();
       setInterval(updateClockTick, 1000);
-      navigateTo("beranda", true);
+      const savedView = (document.cookie.match(/(?:^|; )portal7a_view=([^;]*)/) || [])[1];
+      navigateTo(savedView ? decodeURIComponent(savedView) : "beranda", true);
       initFirebase();
     });
   </script>
