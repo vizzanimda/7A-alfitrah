@@ -1118,6 +1118,16 @@
     body.theme-dark .ambient-static-bg::after { z-index: 2; position: relative; }
     #realMoon { z-index: 2; }
     #realSun { z-index: 2; }
+  
+    /* Awan realistis: gumpalan lembut berlapis */
+    .day-cloud { color: transparent !important; width: 180px; height: 56px; border-radius: 999px;
+      background:
+        radial-gradient(ellipse 60px 34px at 30% 65%, rgba(255,255,255,.95), rgba(255,255,255,0) 70%),
+        radial-gradient(ellipse 80px 44px at 55% 45%, rgba(255,255,255,.98), rgba(255,255,255,0) 70%),
+        radial-gradient(ellipse 55px 30px at 78% 68%, rgba(255,255,255,.92), rgba(255,255,255,0) 70%),
+        radial-gradient(ellipse 120px 40px at 50% 80%, rgba(240,244,250,.85), rgba(240,244,250,0) 75%);
+      filter: blur(2px); }
+    body.theme-dark .day-cloud { filter: blur(2px) brightness(.55); }
   </style>
 </head>
 <body class="antialiased selection:bg-orange-500 selection:text-white">
