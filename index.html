@@ -1023,16 +1023,9 @@
       *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
     }
   
-    /* Drawer: item masuk berurutan + tombol hamburger hidup */
-    @keyframes drawerItemIn { from { opacity: 0; transform: translateX(-16px); } to { opacity: 1; transform: none; } }
-    .nav-drawer.is-open .drawer-item { animation: drawerItemIn .38s cubic-bezier(.22,1,.36,1) both; }
-    .nav-drawer.is-open .drawer-item:nth-child(2) { animation-delay: .04s; }
-    .nav-drawer.is-open .drawer-item:nth-child(3) { animation-delay: .08s; }
-    .nav-drawer.is-open .drawer-item:nth-child(4) { animation-delay: .12s; }
-    .nav-drawer.is-open .drawer-item:nth-child(5) { animation-delay: .16s; }
-    .nav-drawer.is-open .drawer-item:nth-child(6) { animation-delay: .2s; }
-    .nav-drawer.is-open .drawer-item:nth-child(7) { animation-delay: .24s; }
-    .nav-drawer.is-open .drawer-item:nth-child(8) { animation-delay: .28s; }
+    /* Drawer: meluncur dari atas, satu kesatuan */
+    .nav-drawer { transform: translate3d(0, -105%, 0) !important; transition: transform .45s cubic-bezier(.32,.72,0,1) !important; }
+    .nav-drawer.is-open { transform: translate3d(0, 0, 0) !important; }
     #hamburgerBtn { transition: transform .25s cubic-bezier(.34,1.4,.64,1); }
     #hamburgerBtn:active { transform: scale(.88) rotate(-8deg); }
   
