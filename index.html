@@ -1001,7 +1001,7 @@
     /* ===== Polish: animasi smooth (impeccable) ===== */
     :root { --ease-out: cubic-bezier(.22,1,.36,1); --ease-spring: cubic-bezier(.34,1.4,.64,1); }
     #appRoot { scroll-behavior: smooth; }
-    @keyframes cardIn { from { opacity: 0; transform: translateY(14px) scale(.985); } to { opacity: 1; transform: none; } }
+    @keyframes cardIn { from { opacity: 0; transform: translateX(-22px); } to { opacity: 1; transform: none; } }
     .glass-card-lite { animation: cardIn .55s var(--ease-out) both; transition: transform .35s var(--ease-out), box-shadow .35s var(--ease-out); }
     .glass-card-lite:nth-child(2) { animation-delay: .05s; }
     .glass-card-lite:nth-child(3) { animation-delay: .1s; }

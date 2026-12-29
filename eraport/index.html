@@ -9,6 +9,9 @@
   <!-- Font Inter untuk keterbacaan presisi & dukungan tabular-nums -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://firestore.googleapis.com" />
+  <link rel="preconnect" href="https://identitytoolkit.googleapis.com" />
+  <link rel="dns-prefetch" href="https://cdn.tailwindcss.com" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS via CDN -->
@@ -309,6 +312,17 @@
         font-variant-numeric: tabular-nums;
       }
     }
+  
+    /* Animasi masuk bersusun kiri ke kanan, atas ke bawah */
+    @keyframes eraportIn { from { opacity: 0; transform: translateX(-20px); } to { opacity: 1; transform: none; } }
+    main > *, .glass-card, section { animation: eraportIn .5s cubic-bezier(.22,1,.36,1) both; }
+    main > *:nth-child(2) { animation-delay: .06s; }
+    main > *:nth-child(3) { animation-delay: .12s; }
+    main > *:nth-child(4) { animation-delay: .18s; }
+    main > *:nth-child(5) { animation-delay: .24s; }
+    button { transition: transform .18s cubic-bezier(.22,1,.36,1), filter .18s ease; }
+    button:active { transform: scale(.96); }
+    @media print { * { animation: none !important; } }
   </style>
 </head>
 <body class="antialiased selection:bg-sky-500/25 selection:text-sky-100">
