@@ -978,7 +978,7 @@
       background-image:
         /* awan 1: gumpalan putih + bayangan abu di bawah */
         radial-gradient(ellipse 76px 18px at 92% 19%, rgba(148,163,184,.3) 55%, transparent 75%);
-      animation: cloudDrift 95s linear infinite;
+      animation: cloudDrift 95s linear infinite; filter: drop-shadow(0 3px 6px rgba(120,90,60,.18));
       will-change: transform;
     }
     @keyframes sunPulse {
@@ -986,7 +986,7 @@
       to { transform: scale(1.07); opacity: 1; }
     }
     @keyframes cloudDrift {
-      from { transform: translateX(-50%); }
+      from { transform: translateX(-38%); }
       to { transform: translateX(0); }
     }
   </style>
