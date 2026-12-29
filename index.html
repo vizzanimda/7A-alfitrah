@@ -5932,14 +5932,15 @@
     </div>
   </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js"></script>
     <script>
       (function eightLibPack() {
         // Anime.js + Motion: kartu masuk bersusun spring dari kiri
         const animateCards = () => {
           if (!window.anime) return;
-          window.anime({ targets: '#appRoot .glass-card-lite', translateX: [-26, 0], opacity: [0, 1],
-            delay: window.anime.stagger(55), duration: 620, easing: 'easeOutElastic(1, .75)' });
+          document.querySelectorAll('#appRoot .glass-card-lite').forEach((el) => { el.style.animation = 'none'; });
+          window.anime({ targets: '#appRoot .glass-card-lite', translateX: [-46, 0], scale: [.96, 1], opacity: [0, 1],
+            delay: window.anime.stagger(70), duration: 900, easing: 'easeOutElastic(1, .55)' });
         };
         let tries = 0;
         const bootAnim = setInterval(() => { tries++; if (window.anime) { animateCards(); clearInterval(bootAnim); } if (tries > 20) clearInterval(bootAnim); }, 250);
