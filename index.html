@@ -1027,6 +1027,30 @@
     body.theme-dark .glass-card-lite, body.theme-dark .btn-orange { box-shadow: 0 8px 24px rgba(0,0,0,.45) !important; }
     .skeleton-box::after, .gemini-shimmer-bar::after { animation-duration: 2.4s !important; opacity: .5; }
     h1, h2, h3 { letter-spacing: -0.01em; }
+  
+    /* ===== Apple-like: bersih, lapang, smooth ===== */
+    body:not(.theme-dark) .ambient-static-bg {
+      background: linear-gradient(180deg, #FBFBFD 0%, #F5F5F7 55%, #F2F2F4 100%) !important;
+    }
+    body:not(.theme-dark) { color: #1D1D1F; }
+    body:not(.theme-dark) .glass-card-lite {
+      background: rgba(255,255,255,.72) !important;
+      border: 1px solid rgba(0,0,0,.06) !important;
+      border-radius: 22px !important;
+      box-shadow: 0 4px 24px rgba(0,0,0,.05), 0 1px 3px rgba(0,0,0,.04) !important;
+      backdrop-filter: blur(20px) saturate(1.6);
+      -webkit-backdrop-filter: blur(20px) saturate(1.6);
+    }
+    body:not(.theme-dark) .glass-topbar {
+      background: rgba(251,251,253,.72) !important;
+      backdrop-filter: blur(20px) saturate(1.8);
+      -webkit-backdrop-filter: blur(20px) saturate(1.8);
+      border-bottom: 1px solid rgba(0,0,0,.06);
+    }
+    body:not(.theme-dark) h1, body:not(.theme-dark) h2, body:not(.theme-dark) h3 { color: #1D1D1F; }
+    .btn-orange { border-radius: 980px !important; box-shadow: 0 6px 18px rgba(234,88,12,.28); }
+    .btn-glass, .glass-input { border-radius: 16px !important; }
+    #appRoot { -webkit-overflow-scrolling: touch; }
   </style>
 </head>
 <body class="antialiased selection:bg-orange-500 selection:text-white">
