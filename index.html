@@ -1055,6 +1055,14 @@
       .glass-card-lite, .glass-topbar { backdrop-filter: blur(12px) saturate(1.4); -webkit-backdrop-filter: blur(12px) saturate(1.4); }
     }
     .day-cloud { contain: strict; }
+  
+    /* Scroll anti-lag: blur kaca dimatikan di kartu saat di HP */
+    @media (max-width: 768px) {
+      .glass-card-lite { content-visibility: visible; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+      body:not(.theme-dark) .glass-card-lite { background: rgba(255,255,255,.92) !important; }
+      .glass-topbar { backdrop-filter: blur(14px) !important; -webkit-backdrop-filter: blur(14px) !important; }
+    }
+    #appRoot { overscroll-behavior: contain; }
   </style>
 </head>
 <body class="antialiased selection:bg-orange-500 selection:text-white">
