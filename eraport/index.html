@@ -1960,9 +1960,31 @@
        13. SINKRONISASI DATA SISWA KE SERVER (DEBOUNCE 800ms + MANUAL)
     ===================================================================== */
     function updateStudentSyncUI() {
+      const st = AppState.student.syncStatus;
+      const btn = document.getElementById('btn-sync-manual');
+      if (btn) {
+        if (st === 'synced') {
+          btn.disabled = true;
+          btn.style.opacity = '0.45';
+          btn.style.filter = 'grayscale(1)';
+          btn.style.cursor = 'not-allowed';
+          btn.innerHTML = `${Icons.check(14, 'text-emerald-400')}<span>Berhasil</span>`;
+        } else if (st === 'saving') {
+          btn.disabled = true;
+          btn.style.opacity = '0.7';
+          btn.style.filter = '';
+          btn.style.cursor = 'wait';
+          btn.innerHTML = `${Icons.cloud(14, 'text-sky-400')}<span>Menyimpan...</span>`;
+        } else {
+          btn.disabled = false;
+          btn.style.opacity = '';
+          btn.style.filter = '';
+          btn.style.cursor = '';
+          btn.innerHTML = `${Icons.cloud(14, 'text-sky-400')}<span>Simpan ke Server</span>`;
+        }
+      }
       const el = document.getElementById('student-sync-badge');
       if (!el) return;
-      const st = AppState.student.syncStatus;
       if (st === 'saving') {
         el.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-800/80 border border-slate-700 text-[11px] font-medium text-sky-300';
         el.innerHTML = `${Icons.cloud(13)}<span>Menyimpan...</span>`;
