@@ -1069,22 +1069,9 @@
     .cmdk-item { display: flex; width: 100%; text-align: left; padding: 12px 16px; font-size: 14px; font-weight: 700; }
     .cmdk-item:hover, .cmdk-item.is-sel { background: rgba(234,88,12,.14); }
   
-    /* Semua animasi CSS: kartu elastis bersusun kiri ke kanan, atas ke bawah */
-    @keyframes cardSpring {
-      0% { opacity: 0; transform: translateX(-46px) scale(.96); }
-      55% { opacity: 1; transform: translateX(7px) scale(1.012); }
-      75% { transform: translateX(-3px) scale(.998); }
-      90% { transform: translateX(1.5px); }
-      100% { opacity: 1; transform: none; }
-    }
-    .glass-card-lite { animation: cardSpring .75s cubic-bezier(.22,1,.36,1) both !important; }
-    .glass-card-lite:nth-child(2) { animation-delay: .07s !important; }
-    .glass-card-lite:nth-child(3) { animation-delay: .14s !important; }
-    .glass-card-lite:nth-child(4) { animation-delay: .21s !important; }
-    .glass-card-lite:nth-child(5) { animation-delay: .28s !important; }
-    .glass-card-lite:nth-child(6) { animation-delay: .35s !important; }
-    .glass-card-lite:nth-child(7) { animation-delay: .42s !important; }
-    .glass-card-lite:nth-child(8) { animation-delay: .49s !important; }
+  
+    /* Animasi dipegang library (Anime.js/Motion), CSS kartu dimatikan */
+    .glass-card-lite { animation: none !important; }
   </style>
 </head>
 <body class="antialiased selection:bg-orange-500 selection:text-white">
@@ -5981,6 +5968,23 @@
         });
         input.addEventListener('input', () => renderList(input.value));
         cmdk.addEventListener('click', (e) => { if (e.target === cmdk) cmdk.classList.remove('is-on'); });
+      })();
+    </script>
+  
+    <script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js"></script>
+    <script>
+      (function libAnimations() {
+        const animateCards = () => {
+          if (!window.anime) return;
+          window.anime.remove('#appRoot .glass-card-lite');
+          window.anime({ targets: '#appRoot .glass-card-lite', translateX: [-52, 0], scale: [.95, 1], opacity: [0, 1],
+            delay: window.anime.stagger(75), duration: 950, easing: 'easeOutElastic(1, .5)' });
+        };
+        let tries = 0;
+        const boot = setInterval(() => { tries++; if (window.anime && document.querySelector('#appRoot .glass-card-lite')) { animateCards(); clearInterval(boot); } if (tries > 30) clearInterval(boot); }, 200);
+        const root = document.getElementById('appRoot');
+        if (root) new MutationObserver(() => { clearTimeout(root._animT); root._animT = setTimeout(animateCards, 80); })
+          .observe(root, { childList: true });
       })();
     </script>
   </body>
