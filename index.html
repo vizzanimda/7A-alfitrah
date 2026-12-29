@@ -1056,12 +1056,6 @@
     }
     .day-cloud { contain: strict; }
   
-    /* Scroll anti-lag: blur kaca dimatikan di kartu saat di HP */
-    @media (max-width: 768px) {
-      .glass-card-lite { content-visibility: visible; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
-      body:not(.theme-dark) .glass-card-lite { background: rgba(255,255,255,.92) !important; }
-      .glass-topbar { backdrop-filter: blur(14px) !important; -webkit-backdrop-filter: blur(14px) !important; }
-    }
     #appRoot { overscroll-behavior: contain; }
   
     /* Scroll anti-lag v2 */
