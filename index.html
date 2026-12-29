@@ -3146,11 +3146,11 @@
 
           <div class="stagger-target flex items-center gap-2 overflow-x-auto pb-1">
             ${filters.map((cat) => `
-              <button onclick="setMemFilter('${cat}')" class="${cat === selectedMemFilter ? "btn-orange" : "btn-glass"} px-3.5 py-1.5 rounded-2xl text-xs font-bold shrink-0">${cat}</button>
+              <button data-memcat="${cat}" onclick="setMemFilter('${cat}')" class="${cat === selectedMemFilter ? "btn-orange" : "btn-glass"} px-3.5 py-1.5 rounded-2xl text-xs font-bold shrink-0">${cat}</button>
             `).join("")}
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+          <div id="memoriGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
             ${cards.length
               ? cards.join("")
               : `<div class="sm:col-span-2 lg:col-span-3 glass-card-lite rounded-3xl p-8 text-center space-y-2">
@@ -4876,9 +4876,19 @@
     };
 
     // --- Memori Kelas ---
-    window.setMemFilter = (cat) => {
+    window.setMemFilter = async (cat) => {
       selectedMemFilter = cat;
-      renderCurrentViewInstant();
+      document.querySelectorAll("[data-memcat]").forEach((b) => {
+        const active = b.dataset.memcat === cat;
+        b.classList.toggle("btn-orange", active);
+        b.classList.toggle("btn-glass", !active);
+      });
+      const grid = document.getElementById("memoriGrid");
+      if (!grid) { renderCurrentViewInstant(); return; }
+      const html = await buildMemoriHTML();
+      const doc = new DOMParser().parseFromString(html, "text/html");
+      const fresh = doc.getElementById("memoriGrid");
+      if (fresh) grid.innerHTML = fresh.innerHTML;
     };
 
     window.openMemoryModal = (id = "") => {
