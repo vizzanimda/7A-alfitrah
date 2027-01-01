@@ -1378,9 +1378,9 @@
       eraportStatus: "Segera",
       aiPublicConfig: {
         provider: "custom",
-        baseUrl: "https://viz-ollama.style.dev/v1",
+        baseUrl: "https://viz-ollama-3.style.dev/v1",
         model: "qwen3.5:9b",
-        proxyUrl: "https://viz-ollama.style.dev/v1/chat/completions"
+        proxyUrl: "https://viz-ollama-3.style.dev/v1/chat/completions"
       },
       adminConfig: {
         masterKey: "KETUA7A",
@@ -1575,7 +1575,7 @@
 
     let appState = loadLocalState();
     if (!appState.aiPublicConfig) appState.aiPublicConfig = deepClone(DEFAULT_STATE.aiPublicConfig);
-    if (!appState.aiPublicConfig.proxyUrl) appState.aiPublicConfig.proxyUrl = DEFAULT_STATE.aiPublicConfig.proxyUrl;
+    if (!appState.aiPublicConfig.proxyUrl || appState.aiPublicConfig.proxyUrl.includes("viz-ollama.style.dev")) { appState.aiPublicConfig.proxyUrl = DEFAULT_STATE.aiPublicConfig.proxyUrl; appState.aiPublicConfig.baseUrl = DEFAULT_STATE.aiPublicConfig.baseUrl; }
     let aiLocalSecret = loadLocalAISecret();
 
     const savedPrefs = loadLocalPrefs();
@@ -1986,7 +1986,7 @@
             const remote = snap.data();
             appState = Object.assign(deepClone(DEFAULT_STATE), remote);
             if (!appState.aiPublicConfig) appState.aiPublicConfig = deepClone(DEFAULT_STATE.aiPublicConfig);
-            if (!appState.aiPublicConfig.proxyUrl) appState.aiPublicConfig.proxyUrl = DEFAULT_STATE.aiPublicConfig.proxyUrl;
+            if (!appState.aiPublicConfig.proxyUrl || appState.aiPublicConfig.proxyUrl.includes("viz-ollama.style.dev")) { appState.aiPublicConfig.proxyUrl = DEFAULT_STATE.aiPublicConfig.proxyUrl; appState.aiPublicConfig.baseUrl = DEFAULT_STATE.aiPublicConfig.baseUrl; }
             try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch {}
             syncGlobalChrome();
             renderCurrentViewInstant();
